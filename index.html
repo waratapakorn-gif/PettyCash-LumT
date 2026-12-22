@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="th" data-is-clone="true"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบบันทึกรับ-จ่าย และจัดการวงเงิน</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Sarabun & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Sarabun:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.top-32{top:8rem}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mr-1{margin-right:0.25rem}.mr-1\.5{margin-right:0.375rem}.mr-2{margin-right:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-4{height:1rem}.max-h-\[600px\]{max-height:600px}.min-h-screen{min-height:100vh}.w-4{width:1rem}.w-8{width:2rem}.w-full{width:100%}.w-28{width:7rem}.w-32{width:8rem}.min-w-\[240px\]{min-width:240px}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-grow{flex-grow:1}.border-collapse{border-collapse:collapse}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.375rem * var(--tw-space-x-reverse));margin-left:calc(0.375rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.625rem * var(--tw-space-x-reverse));margin-left:calc(0.625rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.divide-slate-200 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(226 232 240 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-cyan-100{--tw-border-opacity:1;border-color:rgb(207 250 254 / var(--tw-border-opacity, 1))}.border-cyan-200{--tw-border-opacity:1;border-color:rgb(165 243 252 / var(--tw-border-opacity, 1))}.border-cyan-300{--tw-border-opacity:1;border-color:rgb(103 232 249 / var(--tw-border-opacity, 1))}.border-cyan-600{--tw-border-opacity:1;border-color:rgb(8 145 178 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-600{--tw-border-opacity:1;border-color:rgb(5 150 105 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-purple-100{--tw-border-opacity:1;border-color:rgb(243 232 255 / var(--tw-border-opacity, 1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255 / var(--tw-border-opacity, 1))}.border-purple-300{--tw-border-opacity:1;border-color:rgb(216 180 254 / var(--tw-border-opacity, 1))}.border-purple-600{--tw-border-opacity:1;border-color:rgb(147 51 234 / var(--tw-border-opacity, 1))}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175 / var(--tw-border-opacity, 1))}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254 / var(--tw-border-opacity, 1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253 / var(--tw-border-opacity, 1))}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-cyan-50{--tw-bg-opacity:1;background-color:rgb(236 254 255 / var(--tw-bg-opacity, 1))}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.bg-cyan-600{--tw-bg-opacity:1;background-color:rgb(8 145 178 / var(--tw-bg-opacity, 1))}.bg-cyan-700{--tw-bg-opacity:1;background-color:rgb(14 116 144 / var(--tw-bg-opacity, 1))}.bg-cyan-800{--tw-bg-opacity:1;background-color:rgb(21 94 117 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-purple-700{--tw-bg-opacity:1;background-color:rgb(126 34 206 / var(--tw-bg-opacity, 1))}.bg-purple-800{--tw-bg-opacity:1;background-color:rgb(107 33 168 / var(--tw-bg-opacity, 1))}.bg-purple-900{--tw-bg-opacity:1;background-color:rgb(88 28 135 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-rose-700{--tw-bg-opacity:1;background-color:rgb(190 18 60 / var(--tw-bg-opacity, 1))}.bg-rose-800{--tw-bg-opacity:1;background-color:rgb(159 18 57 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-rose-50\/50{background-color:rgb(255 241 242 / 0.5)}.bg-yellow-100{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-2{padding-bottom:0.5rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-tight{line-height:1.25}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-cyan-600{--tw-text-opacity:1;color:rgb(8 145 178 / var(--tw-text-opacity, 1))}.text-cyan-700{--tw-text-opacity:1;color:rgb(14 116 144 / var(--tw-text-opacity, 1))}.text-cyan-800{--tw-text-opacity:1;color:rgb(21 94 117 / var(--tw-text-opacity, 1))}.text-cyan-900{--tw-text-opacity:1;color:rgb(22 78 99 / var(--tw-text-opacity, 1))}.text-emerald-100{--tw-text-opacity:1;color:rgb(209 250 229 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.text-purple-900{--tw-text-opacity:1;color:rgb(88 28 135 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-cyan-500{--tw-text-opacity:1;color:rgb(6 182 212 / var(--tw-text-opacity, 1))}.text-yellow-800{--tw-text-opacity:1;color:rgb(133 77 14 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.hover\:bg-cyan-50:hover{--tw-bg-opacity:1;background-color:rgb(236 254 255 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-700:hover{--tw-bg-opacity:1;background-color:rgb(14 116 144 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-900:hover{--tw-bg-opacity:1;background-color:rgb(22 78 99 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-50:hover{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-900:hover{--tw-bg-opacity:1;background-color:rgb(88 28 135 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-900:hover{--tw-bg-opacity:1;background-color:rgb(136 19 55 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-700:hover{--tw-bg-opacity:1;background-color:rgb(3 105 161 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:text-emerald-800:hover{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.hover\:text-rose-800:hover{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.focus\:border-cyan-500:focus{--tw-border-opacity:1;border-color:rgb(6 182 212 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-0:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-cyan-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(6 182 212 / var(--tw-ring-opacity, 1))}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}.focus\:ring-purple-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(168 85 247 / var(--tw-ring-opacity, 1))}.focus\:ring-rose-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(244 63 94 / var(--tw-ring-opacity, 1))}.focus\:ring-sky-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(14 165 233 / var(--tw-ring-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style><link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9A%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B6%E0%B8%81%E0%B8%A3%E0%B8%B1%E0%B8%9A-%E0%B8%88%E0%B9%88%E0%B8%B2%E0%B8%A2%20%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B8%88%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A7%E0%B8%87%E0%B9%80%E0%B8%87%E0%B8%B4%E0%B8%99%22%2C%22short_name%22%3A%22%E0%B8%A3%E0%B8%B1%E0%B8%9A-%E0%B8%88%E0%B9%88%E0%B8%B2%E0%B8%A2%22%2C%22start_url%22%3A%22https%3A%2F%2Fgasie-ampawan.github.io%2FPetty-Cash%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20192%20192'%3E%3Crect%20width%3D'192'%20height%3D'192'%20rx%3D'36'%20fill%3D'%252310b981'%2F%3E%3Ctext%20y%3D'125'%20font-size%3D'110'%20x%3D'26'%3E%F0%9F%92%B0%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20512%20512'%3E%3Crect%20width%3D'512'%20height%3D'512'%20rx%3D'96'%20fill%3D'%252310b981'%2F%3E%3Ctext%20y%3D'340'%20font-size%3D'290'%20x%3D'75'%3E%F0%9F%92%B0%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D"></head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-emerald-500 p-2 rounded-lg text-white">
+                        <i class="fa-solid fa-wallet text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-lg leading-tight">ระบบบันทึกรับ-จ่าย</h1>
+                        <p id="header-project-name" class="text-xs text-emerald-300 font-medium hidden"></p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button id="btn-install-app" onclick="installApp()" class="flex items-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-lg text-sm font-medium transition shadow-sm">
+                        <i class="fa-solid fa-download"></i>
+                        <span class="hidden sm:inline">ติดตั้งแอป</span>
+                    </button>
+                    <button onclick="openModal('settingsModal')" class="flex items-center space-x-2 bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-lg text-sm transition border border-slate-700">
+                        <i class="fa-brands fa-google-drive text-emerald-400"></i>
+                        <span class="hidden sm:inline">เชื่อมต่อ Google Sheet</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tab Navigation -->
+        <div class="bg-white border-b border-slate-200 text-slate-600 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-1 overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn whitespace-nowrap px-4 py-3 text-sm border-b-2 flex items-center space-x-2 transition border-transparent font-medium">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>ภาพรวมวงเงิน</span>
+                </button>
+                <button onclick="switchTab('record')" id="tab-record" class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent hover:text-slate-900 flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>บันทึกรับ-จ่าย</span>
+                </button>
+                <button onclick="switchTab('pending')" id="tab-pending" class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent hover:text-slate-900 flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>บิลรอเบิก</span>
+                    <span id="badge-pending" class="bg-rose-100 text-rose-700 text-xs font-bold px-2 py-0.5 rounded-full">5</span>
+                </button>
+                <button onclick="switchTab('reimbursed')" id="tab-reimbursed" class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent hover:text-slate-900 flex items-center space-x-2 transition">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>เบิกแล้วรอเงินคืน</span>
+                    <span id="badge-reimbursed" class="bg-amber-100 text-amber-700 text-xs font-bold px-2 py-0.5 rounded-full">2</span>
+                </button>
+                <button onclick="switchTab('settings')" id="tab-settings" class="tab-btn whitespace-nowrap px-4 py-3 text-sm border-b-2 hover:text-slate-900 flex items-center space-x-2 transition border-emerald-600 text-emerald-600 font-semibold">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>ตั้งค่าระบบ</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- Notification Banner -->
+        <div id="sync-status" class="mb-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center justify-between hidden">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                <span id="sync-status-text">ดาวน์โหลดสำเนาโปรแกรมเรียบร้อยแล้ว (ไฟล์สำเนาจะไม่มีปุ่มทำสำเนา)</span>
+            </div>
+            <button onclick="document.getElementById('sync-status').classList.add('hidden')" class="text-emerald-600 hover:text-emerald-800"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Auto Advance Due Alert Banner -->
+        <div id="auto-due-banner" class="mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm shadow-sm">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start space-x-2.5">
+                    <i class="fa-solid fa-bell text-rose-600 text-lg mt-0.5 animate-pulse"></i>
+                    <div>
+                        <p class="font-bold text-rose-900">แจ้งเตือนกำหนดเคลียร์คืนเงินสำรองจ่ายอัตโนมัติ</p>
+                        <ul id="auto-due-banner-list" class="list-disc list-inside mt-1 space-y-0.5 text-xs text-rose-700"><li>ชุดที่ 1: ซ้อมหนีไฟ (ยอด 5,000.00 บ.) - แจ้งเตือน (5 วัน)</li></ul>
+                    </div>
+                </div>
+                <button onclick="document.getElementById('auto-due-banner').classList.add('hidden')" class="text-rose-500 hover:text-rose-800"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 1: DASHBOARD (ภาพรวมวงเงิน) ==================== -->
+        <section id="view-dashboard" class="space-y-6 hidden">
+            
+            <!-- Top Summary Table (เหมือนภาพ image_b1f79d) -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                    <h2 class="font-bold text-slate-800 text-base flex items-center space-x-2">
+                        <i class="fa-solid fa-table-list text-slate-500"></i>
+                        <span>สรุปภาพรวมวงเงินทั้งหมด</span>
+                    </h2>
+                    <div class="text-xs font-medium bg-blue-50 text-blue-700 px-3 py-1 rounded-full border border-blue-200">
+                        วันที่ปัจจุบัน: <span id="current-date-display">22/12/2026</span>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-100 text-slate-600 font-semibold border-b border-slate-200">
+                            <tr>
+                                <th class="px-5 py-3">รายการวงเงิน</th>
+                                <th class="px-5 py-3 text-right">จำนวนเงินคืน (เงินเข้า)</th>
+                                <th class="px-5 py-3 text-right">จำนวนเงินเบิก (เงินออก)</th>
+                                <th class="px-5 py-3 text-right">เงินคงเหลือในบัญชี</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summary-table-body" class="divide-y divide-slate-200">
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-5 py-3 font-semibold text-slate-800">เงินสดย่อย</td>
+                        <td class="px-5 py-3 text-right text-emerald-700 font-medium">393,241.95</td>
+                        <td class="px-5 py-3 text-right text-rose-700 font-medium">386,253.95</td>
+                        <td class="px-5 py-3 text-right font-bold text-slate-900">6,988.00</td>
+                    </tr>
+                
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-5 py-3 font-semibold text-slate-800">เงินสำรองจ่าย</td>
+                        <td class="px-5 py-3 text-right text-emerald-700 font-medium">247,503.00</td>
+                        <td class="px-5 py-3 text-right text-rose-700 font-medium">247,503.00</td>
+                        <td class="px-5 py-3 text-right font-bold text-slate-900">0.00</td>
+                    </tr>
+                
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-5 py-3 font-semibold text-slate-800">เงินฉุกเฉิน</td>
+                        <td class="px-5 py-3 text-right text-emerald-700 font-medium">130,000.00</td>
+                        <td class="px-5 py-3 text-right text-rose-700 font-medium">130,000.00</td>
+                        <td class="px-5 py-3 text-right font-bold text-slate-900">0.00</td>
+                    </tr>
+                </tbody>
+                        <tfoot id="summary-table-foot" class="bg-slate-50 font-bold text-slate-900 border-t-2 border-slate-300">
+                <tr>
+                    <td class="px-5 py-3">ผลรวมทั้งหมด</td>
+                    <td class="px-5 py-3 text-right text-emerald-700">770,744.95</td>
+                    <td class="px-5 py-3 text-right text-rose-700">763,756.95</td>
+                    <td class="px-5 py-3 text-right text-slate-900">6,988.00</td>
+                </tr>
+            </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3 Fund Cards (เงินสดย่อย, เงินสำรองจ่าย, เงินฉุกเฉิน) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                
+                <!-- Card 1: เงินสดย่อย -->
+                <div id="card-container-เงินสดย่อย" class="bg-white rounded-xl shadow-sm border border-rose-200 overflow-hidden flex flex-col">
+                    <div class="bg-rose-600 text-white px-5 py-3 flex justify-between items-center">
+                        <h3 class="font-bold text-base"><i class="fa-solid fa-coins mr-2"></i>เงินสดย่อย</h3>
+                        <span id="card-petty-limit-badge" class="text-xs bg-rose-700 px-2 py-0.5 rounded">วงเงิน 30,000.00</span>
+                    </div>
+                    <div class="p-5 space-y-3 text-sm flex-grow">
+                        <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                            <span class="text-slate-600">เงินคงเหลือในบัญชี</span>
+                            <span class="font-bold text-slate-800" id="card-petty-cash">6,988.00</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                            <span class="text-slate-600">บิลรอเบิก</span>
+                            <span class="font-semibold text-rose-600" id="card-petty-pending">5,517.00</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                            <span class="text-slate-600">รายการส่งเบิกแล้วรอรับคืน</span>
+                            <span class="font-semibold text-amber-600" id="card-petty-reimbursed">17,295.00</span>
+                        </div>
+                        <!-- รายการย่อยเพิ่มเติม (แสดงผลอย่างเดียวในหน้าสรุป) -->
+                        <div id="card-petty-extras" class="space-y-2">
+                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                    <span class="text-slate-600">เงินทอน VISITOR (ป้อมหน้า)</span>
+                    <span class="font-semibold text-slate-800">200.00</span>
+                </div>
+            </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-slate-200 font-bold text-base">
+                            <span>รวมวงเงินสดย่อย</span>
+                            <span id="card-petty-total">30,000.00</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 mt-2 bg-rose-50 rounded-lg border border-rose-100">
+                            <span class="text-xs font-semibold text-rose-800">ส่วนต่าง</span>
+                            <span class="font-bold text-emerald-600" id="card-petty-diff">0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: เงินสำรองจ่าย -->
+                <div id="card-container-เงินสำรองจ่าย" class="bg-white rounded-xl shadow-sm border border-cyan-200 overflow-hidden flex flex-col">
+                    <div class="bg-cyan-600 text-white px-5 py-3 flex justify-between items-center">
+                        <h3 class="font-bold text-base"><i class="fa-solid fa-hand-holding-dollar mr-2"></i>เงินสำรองจ่าย</h3>
+                        <span id="card-advance-limit-badge" class="text-xs bg-cyan-700 px-2 py-0.5 rounded">วงเงิน 0.00</span>
+                    </div>
+                    <div class="p-5 space-y-3 text-sm flex-grow">
+                        <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                            <span class="text-slate-600">เงินคงเหลือในบัญชี</span>
+                            <span class="font-bold text-slate-800" id="card-advance-cash">0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                            <span class="text-slate-600">บิลรอเบิก</span>
+                            <span class="font-semibold text-cyan-600" id="card-advance-pending">0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                            <span class="text-slate-600">รายการส่งเบิกแล้วรอรับคืน</span>
+                            <span class="font-semibold text-amber-600" id="card-advance-reimbursed">0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-1 font-bold text-base">
+                            <span>รวมวงเงินสำรองจ่าย</span>
+                            <span id="card-advance-total">0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 bg-cyan-50 rounded-lg border border-cyan-100">
+                            <span class="text-xs font-semibold text-cyan-800">ส่วนต่าง</span>
+                            <span class="font-bold text-emerald-600" id="card-advance-diff">0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: เงินฉุกเฉิน -->
+                <div id="card-container-เงินฉุกเฉิน" class="bg-white rounded-xl shadow-sm border border-purple-200 overflow-hidden flex flex-col">
+                    <div class="bg-purple-600 text-white px-5 py-3 flex justify-between items-center">
+                        <h3 class="font-bold text-base"><i class="fa-solid fa-triangle-exclamation mr-2"></i>เงินฉุกเฉิน</h3>
+                        <span id="card-emergency-limit-badge" class="text-xs bg-purple-700 px-2 py-0.5 rounded">วงเงิน 0.00</span>
+                    </div>
+                    <div class="p-5 space-y-3 text-sm flex-grow">
+                        <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                            <span class="text-slate-600">เงินคงเหลือในบัญชี</span>
+                            <span class="font-bold text-slate-800" id="card-emergency-cash">0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                            <span class="text-slate-600">บิลรอเบิก</span>
+                            <span class="font-semibold text-purple-600" id="card-emergency-pending">0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                            <span class="text-slate-600">รายการส่งเบิกแล้วรอรับคืน</span>
+                            <span class="font-semibold text-amber-600" id="card-emergency-reimbursed">0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-1 font-bold text-base">
+                            <span>รวมวงเงินฉุกเฉิน</span>
+                            <span id="card-emergency-total">0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center p-2 bg-purple-50 rounded-lg border border-purple-100">
+                            <span class="text-xs font-semibold text-purple-800">ส่วนต่าง</span>
+                            <span class="font-bold text-emerald-600" id="card-emergency-diff">0.00</span>
+                        </div>
+                        <div class="p-2.5 bg-slate-100 rounded-lg border border-slate-200 text-xs text-slate-600">
+                            <span class="font-semibold text-slate-700">หมายเหตุ:</span> ฉุกเฉินแผ่นดินไหว (คืน 23/6/68)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ตารางตรวจสอบส่วนต่างวงเงิน (Reconciliation Check) -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-5 py-4 bg-slate-800 text-white flex flex-wrap justify-between items-center gap-2">
+                    <h2 class="font-bold text-base flex items-center space-x-2">
+                        <i class="fa-solid fa-scale-balanced text-emerald-400"></i>
+                        <span>ตรวจสอบส่วนต่างวงเงินกับรายการทั้งหมด (Reconciliation)</span>
+                    </h2>
+                    <span class="text-xs text-slate-300">สูตร: (คงเหลือในบัญชี + บิลรอเบิก + รอรับคืน + เงินทอน) - วงเงินตั้งต้น</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="bg-slate-100 text-slate-600 font-semibold border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3">ประเภทวงเงิน</th>
+                                <th class="px-4 py-3 text-right">วงเงินตั้งต้น</th>
+                                <th class="px-4 py-3 text-right">คงเหลือในบัญชี</th>
+                                <th class="px-4 py-3 text-right">บิลรอเบิก</th>
+                                <th class="px-4 py-3 text-right">รอรับคืน</th>
+                                <th class="px-4 py-3 text-right">เงินทอน</th>
+                                <th class="px-4 py-3 text-right font-bold text-slate-800">รวมทั้งหมด</th>
+                                <th class="px-4 py-3 text-right font-bold">ส่วนต่าง</th>
+                                <th class="px-4 py-3 text-center">สถานะ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reconcile-table-body" class="divide-y divide-slate-200">
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3 font-semibold text-slate-800">เงินสดย่อย</td>
+                        <td class="px-4 py-3 text-right">30,000.00</td>
+                        <td class="px-4 py-3 text-right">6,988.00</td>
+                        <td class="px-4 py-3 text-right text-rose-600">5,517.00</td>
+                        <td class="px-4 py-3 text-right text-amber-600">17,295.00</td>
+                        <td class="px-4 py-3 text-right">200.00</td>
+                        <td class="px-4 py-3 text-right font-bold text-slate-900">30,000.00</td>
+                        <td class="px-4 py-3 text-right font-bold text-emerald-600">0.00</td>
+                        <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">ตรงกัน ✓</span></td>
+                    </tr>
+                
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3 font-semibold text-slate-800">เงินสำรองจ่าย</td>
+                        <td class="px-4 py-3 text-right">0.00</td>
+                        <td class="px-4 py-3 text-right">0.00</td>
+                        <td class="px-4 py-3 text-right text-rose-600">0.00</td>
+                        <td class="px-4 py-3 text-right text-amber-600">0.00</td>
+                        <td class="px-4 py-3 text-right">0.00</td>
+                        <td class="px-4 py-3 text-right font-bold text-slate-900">0.00</td>
+                        <td class="px-4 py-3 text-right font-bold text-emerald-600">0.00</td>
+                        <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">ตรงกัน ✓</span></td>
+                    </tr>
+                
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3 font-semibold text-slate-800">เงินฉุกเฉิน</td>
+                        <td class="px-4 py-3 text-right">0.00</td>
+                        <td class="px-4 py-3 text-right">0.00</td>
+                        <td class="px-4 py-3 text-right text-rose-600">0.00</td>
+                        <td class="px-4 py-3 text-right text-amber-600">0.00</td>
+                        <td class="px-4 py-3 text-right">0.00</td>
+                        <td class="px-4 py-3 text-right font-bold text-slate-900">0.00</td>
+                        <td class="px-4 py-3 text-right font-bold text-emerald-600">0.00</td>
+                        <td class="px-4 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">ตรงกัน ✓</span></td>
+                    </tr>
+                </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tracking Advance Sets (ติดตามสำรองจ่ายชุดที่ 1, 2 ตามภาพ image_b1a714) -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-5 py-4 bg-cyan-50 border-b border-cyan-100 flex flex-wrap justify-between items-center gap-2">
+                    <h2 class="font-bold text-cyan-900 text-base flex items-center space-x-2">
+                        <i class="fa-solid fa-bell text-cyan-600"></i>
+                        <span>แจ้งเตือนกำหนดเคลียร์คืนเงินสำรองจ่าย (เตือนล่วงหน้า 5 / 3 / 1 วัน)</span>
+                    </h2>
+                    <button onclick="sendAdvanceDueTelegram()" class="text-xs bg-sky-600 hover:bg-sky-700 text-white font-semibold px-3 py-1.5 rounded-lg transition flex items-center space-x-1.5">
+                        <i class="fa-brands fa-telegram"></i>
+                        <span>ส่งแจ้งเตือนเข้า Telegram</span>
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-center border-collapse">
+                        <thead class="bg-cyan-500 text-white font-semibold">
+                            <tr>
+                                <th class="px-4 py-2.5 border border-cyan-600">ชุดที่เบิก</th>
+                                <th class="px-4 py-2.5 border border-cyan-600 text-left">รายการที่เบิก / ชื่อกิจกรรม</th>
+                                <th class="px-4 py-2.5 border border-cyan-600">กำหนดวันเคลียร์คืนเงิน</th>
+                                <th class="px-4 py-2.5 border border-cyan-600">เหลือเวลาคืนกี่วัน / สถานะแจ้งเตือน</th>
+                                <th class="px-4 py-2.5 border border-cyan-600 text-right">จำนวนเงินที่เบิก</th>
+                            </tr>
+                        </thead>
+                        <tbody id="advance-tracker-body" class="divide-y divide-slate-200">
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-2 font-bold border border-slate-200">1</td>
+                            <td class="px-4 py-2 text-left border border-slate-200">
+                                <input type="text" value="ซ้อมหนีไฟ" onchange="updateAdvanceSet(0, 'name', this.value)" placeholder="ชื่อกิจกรรม..." class="w-full px-2 py-1 border border-transparent hover:border-slate-300 focus:border-cyan-500 rounded text-sm">
+                            </td>
+                            <td class="px-4 py-2 border border-slate-200">
+                                <input type="date" value="2026-12-27" onchange="updateAdvanceSet(0, 'dueDate', this.value)" class="px-2 py-1 border border-slate-200 rounded text-xs">
+                            </td>
+                            <td class="px-4 py-2 border border-slate-200">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-yellow-100 text-yellow-800">แจ้งเตือน (5 วัน)</span>
+                            </td>
+                            <td class="px-4 py-2 text-right border border-slate-200">
+                                <input type="number" step="0.01" value="5000" onchange="updateAdvanceSet(0, 'amount', parseFloat(this.value) || 0)" class="w-28 text-right px-2 py-1 border border-slate-200 rounded text-sm font-semibold">
+                            </td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-2 font-bold border border-slate-200">2</td>
+                            <td class="px-4 py-2 text-left border border-slate-200">
+                                <input type="text" value="" onchange="updateAdvanceSet(1, 'name', this.value)" placeholder="ชื่อกิจกรรม..." class="w-full px-2 py-1 border border-transparent hover:border-slate-300 focus:border-cyan-500 rounded text-sm">
+                            </td>
+                            <td class="px-4 py-2 border border-slate-200">
+                                <input type="date" value="2026-12-25" onchange="updateAdvanceSet(1, 'dueDate', this.value)" class="px-2 py-1 border border-slate-200 rounded text-xs">
+                            </td>
+                            <td class="px-4 py-2 border border-slate-200">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">ใกล้ครบกำหนด (3 วัน)</span>
+                            </td>
+                            <td class="px-4 py-2 text-right border border-slate-200">
+                                <input type="number" step="0.01" value="0" onchange="updateAdvanceSet(1, 'amount', parseFloat(this.value) || 0)" class="w-28 text-right px-2 py-1 border border-slate-200 rounded text-sm font-semibold">
+                            </td>
+                        </tr>
+                    </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: RECORD (บันทึกรับ-จ่าย) ==================== -->
+        <section id="view-record" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Form Card (เหมือนแบบฟอร์ม image_afe52a) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden sticky top-32">
+                        <div class="bg-emerald-600 text-white px-5 py-4">
+                            <h2 class="font-bold text-lg flex items-center space-x-2">
+                                <i class="fa-solid fa-file-circle-plus"></i>
+                                <span>บันทึกรายการรับ-จ่ายใหม่</span>
+                            </h2>
+                            <p class="text-xs text-emerald-100 mt-0.5">หากเป็นรายการ "เงินเบิก-เงินออก" ระบบจะส่งไปที่แถบบิลรอเบิกให้อัตโนมัติ</p>
+                        </div>
+                        <form id="record-form" class="p-5 space-y-4">
+                            <!-- ประเภทวงเงิน -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-2">รายการ (ประเภทวงเงิน) <span class="text-rose-500">*</span></label>
+                                <div id="record-category-radios" class="space-y-2">
+                        <label class="flex items-center space-x-2 p-2.5 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="category" value="เงินสดย่อย" checked="" class="text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm font-medium text-slate-700">เงินสดย่อย</span>
+                        </label>
+                    
+                        <label class="flex items-center space-x-2 p-2.5 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="category" value="เงินสำรองจ่าย" class="text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm font-medium text-slate-700">เงินสำรองจ่าย</span>
+                        </label>
+                    
+                        <label class="flex items-center space-x-2 p-2.5 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="category" value="เงินฉุกเฉิน" class="text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm font-medium text-slate-700">เงินฉุกเฉิน</span>
+                        </label>
+                    </div>
+                            </div>
+
+                            <!-- จำนวนเงินเบิก-เงินออก -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-rose-700 mb-1">จำนวนเงินเบิก-เงินออก</label>
+                                    <div class="relative">
+                                        <input type="number" step="0.01" id="input-out" placeholder="0.00" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500 text-right font-semibold">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-emerald-700 mb-1">จำนวนเงินคืน-เงินเข้า</label>
+                                    <div class="relative">
+                                        <input type="number" step="0.01" id="input-in" placeholder="0.00" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-right font-semibold">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- รายการที่เบิก -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">รายการที่เบิก / รายละเอียด <span class="text-rose-500">*</span></label>
+                                <input type="text" id="input-desc" required="" placeholder="เช่น ซื้อ Epoxy ซ่อมห้อง จขร หรือ PC1-68008" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+
+                            <!-- ผู้เบิก -->
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1">ผู้เบิก</label>
+                                <select id="input-person" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white"><option value="">-- เลือกผู้เบิก --</option><option value="หนึ่ง">หนึ่ง</option><option value="เกศ">เกศ</option><option value="ดำ">ดำ</option></select>
+                            </div>
+
+                            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-lg shadow transition flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>บันทึกข้อมูล</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- History Table (เหมือนภาพ image_b0b825) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-5 py-4 bg-purple-800 text-white flex flex-wrap justify-between items-center gap-2">
+                            <h2 class="font-bold text-base flex items-center space-x-2">
+                                <i class="fa-solid fa-list-ul"></i>
+                                <span>ประวัติบันทึกรับ-จ่าย (Form_Responses1)</span>
+                            </h2>
+                            <select id="filter-tx-category" onchange="renderTransactions()" class="text-xs bg-purple-900 border border-purple-600 text-white rounded px-2 py-1 focus:outline-none">
+                                <option value="ALL">แสดงทั้งหมด</option>
+                                <option value="เงินสดย่อย">เงินสดย่อย</option>
+                                <option value="เงินสำรองจ่าย">เงินสำรองจ่าย</option>
+                                <option value="เงินฉุกเฉิน">เงินฉุกเฉิน</option>
+                            </select>
+                        </div>
+                        <div class="overflow-x-auto max-h-[600px]">
+                            <table class="w-full text-sm text-left">
+                                <thead class="bg-slate-100 text-slate-600 font-semibold sticky top-0 border-b border-slate-200">
+                                    <tr>
+                                        <th class="px-4 py-2.5 whitespace-nowrap">วันที่-เวลา</th>
+                                        <th class="px-4 py-2.5 whitespace-nowrap">รายการ</th>
+                                        <th class="px-4 py-2.5 text-right whitespace-nowrap text-rose-700">เบิก-ออก</th>
+                                        <th class="px-4 py-2.5 text-right whitespace-nowrap text-emerald-700">คืน-เข้า</th>
+                                        <th class="px-4 py-2.5">รายการที่เบิก</th>
+                                        <th class="px-4 py-2.5 text-center">ผู้เบิก</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tx-table-body" class="divide-y divide-slate-200">
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-2.5 whitespace-nowrap text-xs text-slate-500">7/8/2025, 18:53:12</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap font-medium">เงินสดย่อย</td>
+                    <td class="px-4 py-2.5 text-right font-semibold text-rose-600">-</td>
+                    <td class="px-4 py-2.5 text-right font-semibold text-emerald-600">6,770.40</td>
+                    <td class="px-4 py-2.5">PC1-68008</td>
+                    <td class="px-4 py-2.5 text-center text-xs text-slate-600">-</td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-2.5 whitespace-nowrap text-xs text-slate-500">23/7/2025, 17:38:20</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap font-medium">เงินสดย่อย</td>
+                    <td class="px-4 py-2.5 text-right font-semibold text-rose-600">265.00</td>
+                    <td class="px-4 py-2.5 text-right font-semibold text-emerald-600">-</td>
+                    <td class="px-4 py-2.5">ค่าถ่านใส่บูทใช้ผ่านไม้กั้นเข้า-ออก โครงการ</td>
+                    <td class="px-4 py-2.5 text-center text-xs text-slate-600">เกศ</td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-2.5 whitespace-nowrap text-xs text-slate-500">23/7/2025, 17:33:08</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap font-medium">เงินสดย่อย</td>
+                    <td class="px-4 py-2.5 text-right font-semibold text-rose-600">90.00</td>
+                    <td class="px-4 py-2.5 text-right font-semibold text-emerald-600">-</td>
+                    <td class="px-4 py-2.5">ค่ากระสอบใส่ทราย</td>
+                    <td class="px-4 py-2.5 text-center text-xs text-slate-600">เกศ</td>
+                </tr>
+            
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-2.5 whitespace-nowrap text-xs text-slate-500">12/7/2025, 13:28:44</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap font-medium">เงินสดย่อย</td>
+                    <td class="px-4 py-2.5 text-right font-semibold text-rose-600">120.00</td>
+                    <td class="px-4 py-2.5 text-right font-semibold text-emerald-600">-</td>
+                    <td class="px-4 py-2.5">ซื้อ Epoxy ซ่อมห้อง จขร</td>
+                    <td class="px-4 py-2.5 text-center text-xs text-slate-600">หนึ่ง</td>
+                </tr>
+            </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: PENDING BILLS (บิลรอเบิก) ==================== -->
+        <section id="view-pending" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- เงินสดย่อย -->
+                <div class="bg-white rounded-xl shadow-sm border border-rose-200 overflow-hidden flex flex-col">
+                    <div class="bg-rose-600 text-white px-4 py-3 flex justify-between items-center">
+                        <h3 class="font-bold text-sm"><i class="fa-solid fa-receipt mr-1.5"></i>บิลรอเบิก เงินสดย่อย</h3>
+                        <div class="flex items-center space-x-1.5">
+                            <button onclick="clearPendingByCategory('เงินสดย่อย')" class="text-[11px] bg-rose-800 hover:bg-rose-900 px-2 py-1 rounded transition" title="เคลียร์ทั้งหมด">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                            <button onclick="openReimburseModal('เงินสดย่อย')" class="text-xs bg-white text-rose-700 hover:bg-rose-50 font-bold px-2.5 py-1 rounded shadow-sm transition">
+                                ส่งเบิก
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto flex-grow">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-rose-50 text-rose-900 font-semibold border-b border-rose-100">
+                                <tr>
+                                    <th class="px-2 py-2 text-center w-8">
+                                        <input type="checkbox" onchange="toggleSelectAll('เงินสดย่อย', this.checked)" class="rounded border-rose-300 text-rose-600 focus:ring-rose-500">
+                                    </th>
+                                    <th class="px-2 py-2">รายการ</th>
+                                    <th class="px-2 py-2 text-right">จำนวนเงิน</th>
+                                    <th class="px-2 py-2 text-center">I-Prop</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pending-petty-body" class="divide-y divide-slate-100">
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-2 py-2 text-center">
+                                <input type="checkbox" onchange="togglePendingSelect(201, this.checked)" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                            </td>
+                            <td class="px-2 py-2">ค่าป้ายไวนิล AGM 69-700</td>
+                            <td class="px-2 py-2 text-right font-semibold whitespace-nowrap">1,508.00</td>
+                            <td class="px-2 py-2 text-center">
+                                <button onclick="toggleIprop(201)" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition bg-emerald-600 text-white">
+                                    Yes
+                                </button>
+                            </td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-2 py-2 text-center">
+                                <input type="checkbox" onchange="togglePendingSelect(202, this.checked)" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                            </td>
+                            <td class="px-2 py-2">ค่ารถไปรับป้ายไวนิล AGM</td>
+                            <td class="px-2 py-2 text-right font-semibold whitespace-nowrap">132.00</td>
+                            <td class="px-2 py-2 text-center">
+                                <button onclick="toggleIprop(202)" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition bg-emerald-600 text-white">
+                                    Yes
+                                </button>
+                            </td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-2 py-2 text-center">
+                                <input type="checkbox" onchange="togglePendingSelect(203, this.checked)" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                            </td>
+                            <td class="px-2 py-2">ค่ารถไปส่งเอกสาร กบค. 3 ห้อง วท. 14/12/69</td>
+                            <td class="px-2 py-2 text-right font-semibold whitespace-nowrap">450.00</td>
+                            <td class="px-2 py-2 text-center">
+                                <button onclick="toggleIprop(203)" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition bg-rose-600 text-white">
+                                    No
+                                </button>
+                            </td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-2 py-2 text-center">
+                                <input type="checkbox" onchange="togglePendingSelect(204, this.checked)" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                            </td>
+                            <td class="px-2 py-2">เครื่องทำลายเอกสารในสำนักงานนิติ</td>
+                            <td class="px-2 py-2 text-right font-semibold whitespace-nowrap">609.00</td>
+                            <td class="px-2 py-2 text-center">
+                                <button onclick="toggleIprop(204)" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition bg-rose-600 text-white">
+                                    No
+                                </button>
+                            </td>
+                        </tr>
+                    
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-2 py-2 text-center">
+                                <input type="checkbox" onchange="togglePendingSelect(205, this.checked)" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                            </td>
+                            <td class="px-2 py-2">เครื่องฟอกอากาศ ในห้องนิติและชั้น 5</td>
+                            <td class="px-2 py-2 text-right font-semibold whitespace-nowrap">2,818.00</td>
+                            <td class="px-2 py-2 text-center">
+                                <button onclick="toggleIprop(205)" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition bg-rose-600 text-white">
+                                    No
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-rose-50 px-4 py-2.5 border-t border-rose-200 flex justify-between items-center text-sm font-bold text-rose-900">
+                        <span>รวม</span>
+                        <span id="pending-petty-total">5,517.00</span>
+                    </div>
+                </div>
+
+                <!-- เงินสำรองจ่าย -->
+                <div class="bg-white rounded-xl shadow-sm border border-cyan-200 overflow-hidden flex flex-col">
+                    <div class="bg-cyan-600 text-white px-4 py-3 flex justify-between items-center">
+                        <h3 class="font-bold text-sm"><i class="fa-solid fa-receipt mr-1.5"></i>บิลรอเบิก เงินสำรองจ่าย</h3>
+                        <div class="flex items-center space-x-1.5">
+                            <button onclick="clearPendingByCategory('เงินสำรองจ่าย')" class="text-[11px] bg-cyan-800 hover:bg-cyan-900 px-2 py-1 rounded transition" title="เคลียร์ทั้งหมด">
+                                เคลียร์
+                            </button>
+                            <button onclick="openReimburseModal('เงินสำรองจ่าย')" class="text-xs bg-white text-cyan-700 hover:bg-cyan-50 font-bold px-2.5 py-1 rounded shadow-sm transition">
+                                ส่งเบิก
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto flex-grow">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-cyan-50 text-cyan-900 font-semibold border-b border-cyan-100">
+                                <tr>
+                                    <th class="px-2 py-2 text-center w-8">
+                                        <input type="checkbox" onchange="toggleSelectAll('เงินสำรองจ่าย', this.checked)" class="rounded border-cyan-300 text-cyan-600 focus:ring-cyan-500">
+                                    </th>
+                                    <th class="px-2 py-2">รายการ</th>
+                                    <th class="px-2 py-2 text-right">จำนวนเงิน</th>
+                                    <th class="px-2 py-2 text-center">I-Prop</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pending-advance-body" class="divide-y divide-slate-100"><tr><td colspan="4" class="px-3 py-6 text-center text-slate-400">ไม่มีบิลรอเบิก</td></tr></tbody>
+                        </table>
+                    </div>
+                    <div class="bg-cyan-50 px-4 py-2.5 border-t border-cyan-200 flex justify-between items-center text-sm font-bold text-cyan-900">
+                        <span>รวม</span>
+                        <span id="pending-advance-total">0.00</span>
+                    </div>
+                </div>
+
+                <!-- เงินฉุกเฉิน -->
+                <div class="bg-white rounded-xl shadow-sm border border-purple-200 overflow-hidden flex flex-col">
+                    <div class="bg-purple-600 text-white px-4 py-3 flex justify-between items-center">
+                        <h3 class="font-bold text-sm"><i class="fa-solid fa-receipt mr-1.5"></i>บิลรอเบิก เงินฉุกเฉิน</h3>
+                        <div class="flex items-center space-x-1.5">
+                            <button onclick="clearPendingByCategory('เงินฉุกเฉิน')" class="text-[11px] bg-purple-800 hover:bg-purple-900 px-2 py-1 rounded transition" title="เคลียร์ทั้งหมด">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                            <button onclick="openReimburseModal('เงินฉุกเฉิน')" class="text-xs bg-white text-purple-700 hover:bg-purple-50 font-bold px-2.5 py-1 rounded shadow-sm transition">
+                                ส่งเบิก
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto flex-grow">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-purple-50 text-purple-900 font-semibold border-b border-purple-100">
+                                <tr>
+                                    <th class="px-2 py-2 text-center w-8">
+                                        <input type="checkbox" onchange="toggleSelectAll('เงินฉุกเฉิน', this.checked)" class="rounded border-purple-300 text-purple-600 focus:ring-purple-500">
+                                    </th>
+                                    <th class="px-2 py-2">รายการ</th>
+                                    <th class="px-2 py-2 text-right">จำนวนเงิน</th>
+                                    <th class="px-2 py-2 text-center">I-Prop</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pending-emergency-body" class="divide-y divide-slate-100"><tr><td colspan="4" class="px-3 py-6 text-center text-slate-400">ไม่มีบิลรอเบิก</td></tr></tbody>
+                        </table>
+                    </div>
+                    <div class="bg-purple-50 px-4 py-2.5 border-t border-purple-200 flex justify-between items-center text-sm font-bold text-purple-900">
+                        <span>รวม</span>
+                        <span id="pending-emergency-total">0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: REIMBURSED (เบิกแล้วรอเงินคืน) ==================== -->
+        <section id="view-reimbursed" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- เงินสดย่อย -->
+                <div class="bg-white rounded-xl shadow-sm border border-rose-200 overflow-hidden flex flex-col">
+                    <div class="bg-rose-600 text-white px-5 py-3.5 flex items-center space-x-2">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <h3 class="font-bold text-base">รายการส่งเบิกแล้ว เงินสดย่อย</h3>
+                    </div>
+                    <div class="overflow-x-auto flex-grow">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-rose-50 text-rose-900 font-semibold border-b border-rose-100">
+                                <tr>
+                                    <th class="px-4 py-2.5">วันที่</th>
+                                    <th class="px-4 py-2.5">ชุดที่เบิก</th>
+                                    <th class="px-4 py-2.5 text-right">จำนวนเงิน</th>
+                                    <th class="px-4 py-2.5 text-center">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reimbursed-petty-body" class="divide-y divide-slate-100">
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-2.5 text-xs text-slate-500">15/12/2026</td>
+                        <td class="px-4 py-2.5 font-semibold">PC-69018/PC-69019</td>
+                        <td class="px-4 py-2.5 text-right font-bold text-amber-600">10,810.00</td>
+                        <td class="px-4 py-2.5 text-center">
+                            <button onclick="receiveReimbursement(301)" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition">ได้รับเงินคืน</button>
+                        </td>
+                    </tr>
+                
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-2.5 text-xs text-slate-500">20/12/2026</td>
+                        <td class="px-4 py-2.5 font-semibold">PC-69020</td>
+                        <td class="px-4 py-2.5 text-right font-bold text-amber-600">6,485.00</td>
+                        <td class="px-4 py-2.5 text-center">
+                            <button onclick="receiveReimbursement(302)" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition">ได้รับเงินคืน</button>
+                        </td>
+                    </tr>
+                </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-rose-50 px-5 py-3 border-t border-rose-200 flex justify-between items-center font-bold text-rose-900">
+                        <span>รวมเงินรอรับคืน</span>
+                        <span id="reimbursed-petty-total">17,295.00</span>
+                    </div>
+                </div>
+
+                <!-- เงินสำรองจ่าย / เงินฉุกเฉิน -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="bg-slate-700 text-white px-5 py-3.5 flex items-center space-x-2">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <h3 class="font-bold text-base">รายการส่งเบิกแล้ว เงินสำรองจ่าย / เงินฉุกเฉิน</h3>
+                    </div>
+                    <div class="overflow-x-auto flex-grow">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-2.5">วันที่ / ประเภท</th>
+                                    <th class="px-4 py-2.5">ชุดที่เบิก</th>
+                                    <th class="px-4 py-2.5 text-right">จำนวนเงิน</th>
+                                    <th class="px-4 py-2.5 text-center">จัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reimbursed-other-body" class="divide-y divide-slate-100"><tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">ไม่มีรายการรอรับคืน</td></tr></tbody>
+                        </table>
+                    </div>
+                    <div class="bg-slate-100 px-5 py-3 border-t border-slate-200 flex justify-between items-center font-bold text-slate-800">
+                        <span>รวมเงินรอรับคืน</span>
+                        <span id="reimbursed-other-total">0.00</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: SETTINGS (ตั้งค่าระบบ) ==================== -->
+        <section id="view-settings" class="space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <!-- 0. ตั้งค่าชื่อโครงการ -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden lg:col-span-2">
+                    <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center space-x-2">
+                        <i class="fa-solid fa-building text-amber-400"></i>
+                        <h3 class="font-bold text-base">ตั้งค่าชื่อโครงการ</h3>
+                    </div>
+                    <div class="p-5 flex flex-wrap items-center gap-3">
+                        <input type="text" id="setting-project-name" placeholder="เช่น โครงการหมู่บ้านสุขสบาย / สำนักงานใหญ่" class="flex-grow min-w-[240px] px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button onclick="saveProjectName()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2 rounded-lg shadow transition whitespace-nowrap">
+                            <i class="fa-solid fa-floppy-disk mr-1"></i>บันทึกชื่อโครงการ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1. ตั้งค่าวงเงิน & เปิด/ปิด -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center space-x-2">
+                        <i class="fa-solid fa-sliders text-emerald-400"></i>
+                        <h3 class="font-bold text-base">ตั้งค่าจำนวนวงเงิน &amp; เปิด/ปิดการใช้งาน</h3>
+                    </div>
+                    <div id="settings-funds-container" class="p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <label class="inline-flex items-center space-x-2 cursor-pointer font-semibold text-slate-700">
+                                <input type="checkbox" id="fund-enable-เงินสดย่อย" checked="" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                <span>เงินสดย่อย</span>
+                            </label>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs text-slate-500">วงเงินตั้งต้น:</span>
+                                <input type="number" step="0.01" id="fund-limit-เงินสดย่อย" value="30000" class="w-32 px-2.5 py-1.5 border border-slate-300 rounded-lg text-right text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+                    
+                        <div class="flex flex-wrap items-center justify-between gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <label class="inline-flex items-center space-x-2 cursor-pointer font-semibold text-slate-700">
+                                <input type="checkbox" id="fund-enable-เงินสำรองจ่าย" checked="" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                <span>เงินสำรองจ่าย</span>
+                            </label>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs text-slate-500">วงเงินตั้งต้น:</span>
+                                <input type="number" step="0.01" id="fund-limit-เงินสำรองจ่าย" value="0" class="w-32 px-2.5 py-1.5 border border-slate-300 rounded-lg text-right text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+                    
+                        <div class="flex flex-wrap items-center justify-between gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <label class="inline-flex items-center space-x-2 cursor-pointer font-semibold text-slate-700">
+                                <input type="checkbox" id="fund-enable-เงินฉุกเฉิน" checked="" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                <span>เงินฉุกเฉิน</span>
+                            </label>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs text-slate-500">วงเงินตั้งต้น:</span>
+                                <input type="number" step="0.01" id="fund-limit-เงินฉุกเฉิน" value="0" class="w-32 px-2.5 py-1.5 border border-slate-300 rounded-lg text-right text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+                        <button onclick="saveFundSettings()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2 rounded-lg shadow transition">
+                            <i class="fa-solid fa-floppy-disk mr-1"></i>บันทึกตั้งค่าวงเงิน
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. ตั้งค่าชื่อผู้เบิก -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center space-x-2">
+                        <i class="fa-solid fa-users text-cyan-400"></i>
+                        <h3 class="font-bold text-base">ตั้งค่ารายชื่อผู้เบิก</h3>
+                    </div>
+                    <div class="p-5 space-y-4 flex-grow">
+                        <div class="flex space-x-2">
+                            <input type="text" id="new-person-name" placeholder="เพิ่มชื่อผู้เบิกใหม่..." class="flex-grow px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                            <button onclick="addPerson()" class="bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold px-4 py-2 rounded-lg transition whitespace-nowrap">
+                                <i class="fa-solid fa-plus mr-1"></i>เพิ่มชื่อ
+                            </button>
+                        </div>
+                        <div id="settings-people-list" class="flex flex-wrap gap-2 pt-2">
+                    <span class="inline-flex items-center space-x-1.5 bg-cyan-50 text-cyan-800 border border-cyan-200 px-3 py-1 rounded-full text-xs font-semibold">
+                        <span>หนึ่ง</span>
+                        <button onclick="removePerson(0)" class="text-cyan-500 hover:text-rose-600"><i class="fa-solid fa-xmark"></i></button>
+                    </span>
+                
+                    <span class="inline-flex items-center space-x-1.5 bg-cyan-50 text-cyan-800 border border-cyan-200 px-3 py-1 rounded-full text-xs font-semibold">
+                        <span>เกศ</span>
+                        <button onclick="removePerson(1)" class="text-cyan-500 hover:text-rose-600"><i class="fa-solid fa-xmark"></i></button>
+                    </span>
+                
+                    <span class="inline-flex items-center space-x-1.5 bg-cyan-50 text-cyan-800 border border-cyan-200 px-3 py-1 rounded-full text-xs font-semibold">
+                        <span>ดำ</span>
+                        <button onclick="removePerson(2)" class="text-cyan-500 hover:text-rose-600"><i class="fa-solid fa-xmark"></i></button>
+                    </span>
+                </div>
+                    </div>
+                </div>
+
+                <!-- 2.5 จัดการรายการย่อยเพิ่มเติมในหน้าสรุป (เช่น เงินทอน VISITOR) -->
+                <div class="bg-white rounded-xl shadow-sm border border-rose-200 overflow-hidden lg:col-span-2">
+                    <div class="bg-rose-600 text-white px-5 py-3.5 flex flex-wrap justify-between items-center gap-2">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-list-check"></i>
+                            <h3 class="font-bold text-base">จัดการรายการย่อยเพิ่มเติมในหน้าสรุป (เช่น เงินทอน VISITOR)</h3>
+                        </div>
+                        <button onclick="openExtraItemModal('เงินสดย่อย')" class="bg-white text-rose-700 hover:bg-rose-50 text-xs font-bold px-3 py-1.5 rounded-lg shadow-sm transition flex items-center space-x-1">
+                            <i class="fa-solid fa-plus"></i><span>เพิ่มรายการในเงินสดย่อย</span>
+                        </button>
+                    </div>
+                    <div id="settings-extras-list" class="p-5 space-y-2">
+                        <div class="flex items-center justify-between p-2.5 bg-rose-50/50 rounded-lg border border-rose-100 text-sm">
+                            <span class="font-medium text-slate-700">เงินทอน VISITOR (ป้อมหน้า)</span>
+                            <div class="flex items-center space-x-3">
+                                <span class="font-bold text-slate-800">200.00</span>
+                                <button onclick="openExtraItemModal('เงินสดย่อย', 1)" class="text-slate-500 hover:text-blue-600" title="แก้ไข"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteExtraItem('เงินสดย่อย', 1)" class="text-slate-500 hover:text-rose-600" title="ลบ"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. ตั้งค่าการแจ้งเตือนผ่าน Telegram & สรุปรายวัน -->
+                <div class="bg-white rounded-xl shadow-sm border border-sky-200 overflow-hidden lg:col-span-2">
+                    <div class="bg-sky-600 text-white px-5 py-3.5 flex justify-between items-center">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-brands fa-telegram text-xl"></i>
+                            <h3 class="font-bold text-base">ตั้งค่าการแจ้งเตือนผ่าน Telegram &amp; ส่งสรุปยอดคงเหลือประจำวัน</h3>
+                        </div>
+                        <label class="inline-flex items-center cursor-pointer space-x-2 text-xs font-semibold">
+                            <input type="checkbox" id="tg-enabled" class="w-4 h-4 rounded text-emerald-500 focus:ring-0">
+                            <span>เปิดใช้งานแจ้งเตือน</span>
+                        </label>
+                    </div>
+                    <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Telegram Bot Token</label>
+                                <input type="text" id="tg-bot-token" placeholder="เช่น 123456789:ABCdefGHIjklMNOpqrsTUVwxyz" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono text-xs">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-slate-700 mb-1">Telegram Chat ID</label>
+                                <div class="flex space-x-2">
+                                    <input type="text" id="tg-chat-id" placeholder="เช่น -1001234567890 หรือ 987654321" class="flex-grow px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 font-mono text-xs">
+                                    <button type="button" onclick="findTelegramChatId()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition whitespace-nowrap flex items-center space-x-1">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                        <span>ค้นหา Chat ID</span>
+                                    </button>
+                                </div>
+                                <p class="text-[11px] text-slate-500 mt-1">วิธีใช้: ใส่ Bot Token → ทักแชทบอท (หรือพิมพ์ในกลุ่มที่มีบอท) 1 ข้อความ → กดปุ่มค้นหา</p>
+                            </div>
+                            <p class="text-xs text-slate-500">
+                                <i class="fa-solid fa-circle-info mr-1"></i>ระบบจะส่งข้อความเข้า Telegram อัตโนมัติทุกครั้งที่มีการบันทึกรับ-จ่าย, ส่งเบิก หรือรับเงินคืน
+                            </p>
+                        </div>
+                        <div class="space-y-3 bg-sky-50 p-4 rounded-xl border border-sky-100">
+                            <div class="flex items-center justify-between">
+                                <label class="font-bold text-sky-900">ส่งสรุปวงเงินคงเหลือทุกวัน</label>
+                                <input type="checkbox" id="tg-daily-enabled" class="w-4 h-4 rounded text-sky-600 focus:ring-sky-500">
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <label class="text-slate-700 font-medium">เวลาที่ต้องการให้ส่ง:</label>
+                                <input type="time" id="tg-daily-time" class="px-3 py-1.5 border border-sky-300 rounded-lg bg-white font-semibold text-sky-900 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            </div>
+                            <div class="pt-2 flex flex-wrap gap-2">
+                                <button onclick="saveTelegramSettings()" class="bg-sky-600 hover:bg-sky-700 text-white font-bold px-4 py-2 rounded-lg shadow transition text-xs">
+                                    <i class="fa-solid fa-floppy-disk mr-1"></i>บันทึกตั้งค่า Telegram
+                                </button>
+                                <button onclick="sendDailySummaryTelegram(true)" class="bg-white hover:bg-sky-100 text-sky-700 border border-sky-300 font-bold px-4 py-2 rounded-lg transition text-xs">
+                                    <i class="fa-solid fa-paper-plane mr-1"></i>ทดสอบส่งสรุปยอดตอนนี้
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. ทำสำเนาโปรแกรม -->
+                
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-center py-3.5 text-xs border-t border-slate-800 mt-auto">
+        <p>@APW.Gasie</p>
+    </footer>
+
+    <!-- ==================== MODAL: ระบุเลขชุดเบิก ==================== -->
+    <div id="reimburseModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="bg-emerald-600 text-white px-5 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-lg">ยืนยันการส่งเบิกเงิน</h3>
+                <button onclick="closeModal('reimburseModal')" class="text-emerald-100 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 text-sm">
+                    <div class="flex justify-between mb-1">
+                        <span class="text-slate-600">ประเภทวงเงิน:</span>
+                        <span id="modal-reimburse-cat" class="font-bold text-slate-800"></span>
+                    </div>
+                    <div class="flex justify-between mb-1">
+                        <span class="text-slate-600">จำนวนรายการที่เลือก:</span>
+                        <span id="modal-reimburse-count" class="font-bold text-slate-800">0 รายการ</span>
+                    </div>
+                    <div class="flex justify-between text-base border-t border-slate-200 pt-2 mt-2">
+                        <span class="font-semibold text-slate-700">ยอดรวมที่ส่งเบิก:</span>
+                        <span id="modal-reimburse-total" class="font-bold text-emerald-600">0.00 บาท</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">ระบุเลขชุดที่เบิก <span class="text-rose-500">*</span></label>
+                    <input type="text" id="modal-batch-code" placeholder="เช่น PC-69021 หรือ PC-69018/PC-69019" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 font-semibold">
+                </div>
+
+                <div class="flex justify-end space-x-2 pt-2">
+                    <button onclick="closeModal('reimburseModal')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">ยกเลิก</button>
+                    <button onclick="confirmReimburse()" class="px-4 py-2 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow">ยืนยันย้ายไปรอเงินคืน</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: เชื่อมต่อ GOOGLE SHEET ==================== -->
+    <div id="settingsModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <div class="bg-slate-900 text-white px-5 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-lg flex items-center space-x-2">
+                    <i class="fa-brands fa-google-drive text-emerald-400"></i>
+                    <span>เชื่อมต่อ Google Sheet</span>
+                </h3>
+                <button onclick="closeModal('settingsModal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">Google Apps Script Web App URL</label>
+                    <input type="url" id="gsheet-url-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-mono">
+                    <p class="text-xs text-slate-500 mt-1">นำ URL ที่ได้จากการ Deploy Google Apps Script มาวางที่นี่</p>
+                </div>
+
+                <!-- ส่วนแสดงโค้ด Google Apps Script พร้อมปุ่มคัดลอก -->
+                <div class="pt-3 border-t border-slate-200">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-sm font-semibold text-slate-700 flex items-center space-x-2">
+                            <span>โค้ด Google Apps Script (`Code.gs`)</span>
+                            <span id="gas-version-badge" class="text-[10px] font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">v2.1</span>
+                        </label>
+                        <button type="button" onclick="copyGasCode()" class="text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white px-3 py-1 rounded-lg transition flex items-center space-x-1">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>คัดลอกโค้ด</span>
+                        </button>
+                    </div>
+                    <textarea id="gas-code-display" readonly="" rows="6" class="w-full p-2.5 bg-slate-900 text-emerald-300 font-mono text-[11px] rounded-lg border border-slate-700 focus:outline-none"></textarea>
+                    <p class="text-[11px] text-slate-500 mt-1">วิธีใช้: คัดลอกโค้ดนี้ไปวางใน Google Sheet &gt; ส่วนขยาย &gt; Apps Script &gt; Deploy เป็น Web app (สิทธิ์: ทุกคน / Anyone)</p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                    <button onclick="resetDemoData()" class="px-3 py-2 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg border border-rose-200 transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>รีเซ็ตเป็นข้อมูลตัวอย่างเริ่มต้น
+                    </button>
+                    <div class="flex space-x-2">
+                        <button onclick="closeModal('settingsModal')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">ยกเลิก</button>
+                        <button onclick="saveGsheetUrl()" class="px-4 py-2 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow">บันทึกการตั้งค่า</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: เพิ่ม/แก้ไข รายการย่อยในการ์ดวงเงิน ==================== -->
+    <div id="extraItemModal" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="bg-slate-800 text-white px-5 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-lg" id="extra-modal-title">เพิ่มรายการในวงเงิน</h3>
+                <button onclick="closeModal('extraItemModal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-5 space-y-4">
+                <input type="hidden" id="extra-item-cat">
+                <input type="hidden" id="extra-item-id">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">ชื่อรายการ <span class="text-rose-500">*</span></label>
+                    <input type="text" id="extra-item-name" placeholder="เช่น เงินทอน VISITOR (ป้อมหน้า)" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1">จำนวนเงิน (บาท) <span class="text-rose-500">*</span></label>
+                    <input type="number" step="0.01" id="extra-item-amount" placeholder="0.00" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-right font-semibold">
+                </div>
+                <div class="flex justify-end space-x-2 pt-2">
+                    <button onclick="closeModal('extraItemModal')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg">ยกเลิก</button>
+                    <button onclick="saveExtraItem()" class="px-4 py-2 text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg shadow">บันทึกรายการ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================= INITIAL MOCK DATA (จากภาพที่ผู้ใช้แนบ) =================
+        const INITIAL_STATE = {
+            projectName: "",
+            gsheetUrl: "",
+            funds: {
+                'เงินสดย่อย': { enabled: true, limit: 30000, initialIn: 393241.95, initialOut: 386253.95, visitorChange: 200, extraItems: [{ id: 1, name: 'เงินทอน VISITOR (ป้อมหน้า)', amount: 200 }] },
+                'เงินสำรองจ่าย': { enabled: true, limit: 0, initialIn: 247503.00, initialOut: 247503.00, visitorChange: 0, extraItems: [] },
+                'เงินฉุกเฉิน': { enabled: true, limit: 0, initialIn: 130000.00, initialOut: 130000.00, visitorChange: 0, extraItems: [] }
+            },
+            people: ["หนึ่ง", "เกศ", "ดำ", "ลี่", "อื่นๆ"],
+            telegram: {
+                enabled: false,
+                botToken: "",
+                chatId: "",
+                dailySummaryEnabled: false,
+                dailySummaryTime: "18:00",
+                lastSummaryDate: "",
+                lastAdvanceAlertDate: ""
+            },
+            advanceSets: [
+                { id: 1, name: "ซ้อมหนีไฟ", dueDate: "2026-12-27", amount: 5000 },
+                { id: 2, name: "", dueDate: "2026-12-25", amount: 0 }
+            ],
+            transactions: [
+                { id: 101, date: "12/7/2025, 13:28:44", category: "เงินสดย่อย", out: 120.00, in: 0, desc: "ซื้อ Epoxy ซ่อมห้อง จขร", person: "หนึ่ง" },
+                { id: 102, date: "23/7/2025, 17:33:08", category: "เงินสดย่อย", out: 90.00, in: 0, desc: "ค่ากระสอบใส่ทราย", person: "เกศ" },
+                { id: 103, date: "23/7/2025, 17:38:20", category: "เงินสดย่อย", out: 265.00, in: 0, desc: "ค่าถ่านใส่บูทใช้ผ่านไม้กั้นเข้า-ออก โครงการ", person: "เกศ" },
+                { id: 104, date: "7/8/2025, 18:53:12", category: "เงินสดย่อย", out: 0, in: 6770.40, desc: "PC1-68008", person: "" }
+            ],
+            pendingBills: [
+                // เงินสดย่อย (ยอดรวม 5,517.00 ตามภาพ)
+                { id: 201, category: "เงินสดย่อย", desc: "ค่าป้ายไวนิล AGM 69-700", amount: 1508.00, iprop: "Yes", selected: false },
+                { id: 202, category: "เงินสดย่อย", desc: "ค่ารถไปรับป้ายไวนิล AGM", amount: 132.00, iprop: "Yes", selected: false },
+                { id: 203, category: "เงินสดย่อย", desc: "ค่ารถไปส่งเอกสาร กบค. 3 ห้อง วท. 14/12/69", amount: 450.00, iprop: "No", selected: false },
+                { id: 204, category: "เงินสดย่อย", desc: "เครื่องทำลายเอกสารในสำนักงานนิติ", amount: 609.00, iprop: "No", selected: false },
+                { id: 205, category: "เงินสดย่อย", desc: "เครื่องฟอกอากาศ ในห้องนิติและชั้น 5", amount: 2818.00, iprop: "No", selected: false }
+            ],
+            reimbursedBatches: [
+                // เงินสดย่อย ส่งเบิกแล้ว (ยอดรวม 17,295.00 ตามภาพ)
+                { id: 301, date: "15/12/2026", category: "เงินสดย่อย", batchCode: "PC-69018/PC-69019", amount: 10810.00 },
+                { id: 302, date: "20/12/2026", category: "เงินสดย่อย", batchCode: "PC-69020", amount: 6485.00 }
+            ]
+        };
+
+        let appState = JSON.parse(localStorage.getItem('pettyCashApp_v2')) || JSON.parse(JSON.stringify(INITIAL_STATE));
+        let activeReimburseCategory = 'เงินสดย่อย';
+
+        function saveState(newTransaction = null) {
+            localStorage.setItem('pettyCashApp_v2', JSON.stringify(appState));
+            renderAll();
+            syncToGoogleSheet(newTransaction);
+        }
+
+        async function syncToGoogleSheet(newTransaction = null) {
+            if (!appState.gsheetUrl) return;
+            try {
+                await fetch(appState.gsheetUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        state: appState,
+                        newTransaction: newTransaction
+                    })
+                });
+            } catch (err) {
+                console.error('Google Sheet Sync Error:', err);
+            }
+        }
+
+        async function loadFromGoogleSheet() {
+            if (!appState.gsheetUrl) return;
+            try {
+                const res = await fetch(appState.gsheetUrl);
+                const data = await res.json();
+                if (data.ok && data.state) {
+                    appState = data.state;
+                    localStorage.setItem('pettyCashApp_v2', JSON.stringify(appState));
+                    renderAll();
+                    showToast('ซิงก์ข้อมูลล่าสุดจาก Google Sheet สำเร็จ');
+                }
+            } catch (err) {
+                console.error('Google Sheet Load Error:', err);
+            }
+        }
+
+        function formatMoney(num) {
+            return Number(num || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function getExtraItemsTotal(cat) {
+            const fund = appState.funds[cat];
+            if (!fund || !Array.isArray(fund.extraItems)) return 0;
+            return fund.extraItems.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+        }
+
+        function showToast(msg) {
+            const banner = document.getElementById('sync-status');
+            document.getElementById('sync-status-text').innerText = msg;
+            banner.classList.remove('hidden');
+            setTimeout(() => banner.classList.add('hidden'), 4000);
+        }
+
+        // ================= TABS & MODALS =================
+        function switchTab(tabId) {
+            ['dashboard', 'record', 'pending', 'reimbursed', 'settings'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-${t}`);
+                btn.classList.remove('border-emerald-600', 'text-emerald-600', 'font-semibold');
+                btn.classList.add('border-transparent', 'font-medium');
+            });
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.add('border-emerald-600', 'text-emerald-600', 'font-semibold');
+            activeBtn.classList.remove('border-transparent', 'font-medium');
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+            if (id === 'settingsModal') {
+                const gasArea = document.getElementById('gas-code-display');
+                if (gasArea && typeof GAS_SCRIPT_TEMPLATE !== 'undefined') {
+                    gasArea.value = GAS_SCRIPT_TEMPLATE;
+                }
+            }
+        }
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        // ================= RENDERING FUNCTIONS =================
+        function renderAll() {
+            const headerProj = document.getElementById('header-project-name');
+            if (headerProj) {
+                if (appState.projectName) {
+                    headerProj.innerText = appState.projectName;
+                    headerProj.classList.remove('hidden');
+                } else {
+                    headerProj.innerText = '';
+                    headerProj.classList.add('hidden');
+                }
+            }
+            renderDashboard();
+            renderRecordFormOptions();
+            renderTransactions();
+            renderPendingBills();
+            renderReimbursed();
+            renderSettings();
+            const gsheetInput = document.getElementById('gsheet-url-input');
+            if (gsheetInput) {
+                gsheetInput.value = appState.gsheetUrl || '';
+            }
+        }
+
+        function renderDashboard() {
+            const summaryBody = document.getElementById('summary-table-body');
+            const summaryFoot = document.getElementById('summary-table-foot');
+            const reconcileBody = document.getElementById('reconcile-table-body');
+            if (!summaryBody || !summaryFoot) return;
+
+            const categories = ['เงินสดย่อย', 'เงินสำรองจ่าย', 'เงินฉุกเฉิน'];
+            let totalIn = 0, totalOut = 0, totalCash = 0;
+            let summaryHtml = '';
+            let reconcileHtml = '';
+
+            categories.forEach(cat => {
+                const fund = appState.funds[cat];
+                const cardContainer = document.getElementById(`card-container-${cat}`);
+                if (!fund || !fund.enabled) {
+                    if (cardContainer) cardContainer.classList.add('hidden');
+                    return;
+                }
+                if (cardContainer) cardContainer.classList.remove('hidden');
+
+                const fin = Number(fund.initialIn || 0);
+                const fout = Number(fund.initialOut || 0);
+                const cash = fin - fout;
+                const pending = appState.pendingBills
+                    .filter(b => b.category === cat)
+                    .reduce((s, b) => s + Number(b.amount || 0), 0);
+                const reimbursed = appState.reimbursedBatches
+                    .filter(r => r.category === cat)
+                    .reduce((s, r) => s + Number(r.amount || 0), 0);
+                const extras = getExtraItemsTotal(cat);
+                const totalFund = cash + pending + reimbursed + extras;
+                const limit = Number(fund.limit || 0);
+                const diff = totalFund - limit;
+
+                totalIn += fin;
+                totalOut += fout;
+                totalCash += cash;
+
+                summaryHtml += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-5 py-3 font-semibold text-slate-800">${cat}</td>
+                        <td class="px-5 py-3 text-right text-emerald-700 font-medium">${formatMoney(fin)}</td>
+                        <td class="px-5 py-3 text-right text-rose-700 font-medium">${formatMoney(fout)}</td>
+                        <td class="px-5 py-3 text-right font-bold text-slate-900">${formatMoney(cash)}</td>
+                    </tr>
+                `;
+
+                const statusBadge = Math.abs(diff) < 0.01
+                    ? `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">ตรงกัน ✓</span>`
+                    : `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">${diff > 0 ? 'เกิน' : 'ขาด'} ${formatMoney(Math.abs(diff))}</span>`;
+
+                reconcileHtml += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3 font-semibold text-slate-800">${cat}</td>
+                        <td class="px-4 py-3 text-right">${formatMoney(limit)}</td>
+                        <td class="px-4 py-3 text-right">${formatMoney(cash)}</td>
+                        <td class="px-4 py-3 text-right text-rose-600">${formatMoney(pending)}</td>
+                        <td class="px-4 py-3 text-right text-amber-600">${formatMoney(reimbursed)}</td>
+                        <td class="px-4 py-3 text-right">${formatMoney(extras)}</td>
+                        <td class="px-4 py-3 text-right font-bold text-slate-900">${formatMoney(totalFund)}</td>
+                        <td class="px-4 py-3 text-right font-bold ${Math.abs(diff) < 0.01 ? 'text-emerald-600' : 'text-rose-600'}">${formatMoney(diff)}</td>
+                        <td class="px-4 py-3 text-center">${statusBadge}</td>
+                    </tr>
+                `;
+
+                // Update individual cards
+                if (cat === 'เงินสดย่อย') {
+                    document.getElementById('card-petty-limit-badge').innerText = `วงเงิน ${formatMoney(limit)}`;
+                    document.getElementById('card-petty-cash').innerText = formatMoney(cash);
+                    document.getElementById('card-petty-pending').innerText = formatMoney(pending);
+                    document.getElementById('card-petty-reimbursed').innerText = formatMoney(reimbursed);
+                    renderExtraItems('เงินสดย่อย', 'card-petty-extras');
+                    document.getElementById('card-petty-total').innerText = formatMoney(totalFund);
+                    const diffEl = document.getElementById('card-petty-diff');
+                    diffEl.innerText = formatMoney(diff);
+                    diffEl.className = `font-bold ${Math.abs(diff) < 0.01 ? 'text-emerald-600' : 'text-rose-600'}`;
+                } else if (cat === 'เงินสำรองจ่าย') {
+                    document.getElementById('card-advance-limit-badge').innerText = `วงเงิน ${formatMoney(limit)}`;
+                    document.getElementById('card-advance-cash').innerText = formatMoney(cash);
+                    document.getElementById('card-advance-pending').innerText = formatMoney(pending);
+                    document.getElementById('card-advance-reimbursed').innerText = formatMoney(reimbursed);
+                    document.getElementById('card-advance-total').innerText = formatMoney(totalFund);
+                    const diffEl = document.getElementById('card-advance-diff');
+                    diffEl.innerText = formatMoney(diff);
+                    diffEl.className = `font-bold ${Math.abs(diff) < 0.01 ? 'text-emerald-600' : 'text-rose-600'}`;
+                } else if (cat === 'เงินฉุกเฉิน') {
+                    document.getElementById('card-emergency-limit-badge').innerText = `วงเงิน ${formatMoney(limit)}`;
+                    document.getElementById('card-emergency-cash').innerText = formatMoney(cash);
+                    document.getElementById('card-emergency-pending').innerText = formatMoney(pending);
+                    document.getElementById('card-emergency-reimbursed').innerText = formatMoney(reimbursed);
+                    document.getElementById('card-emergency-total').innerText = formatMoney(totalFund);
+                    const diffEl = document.getElementById('card-emergency-diff');
+                    diffEl.innerText = formatMoney(diff);
+                    diffEl.className = `font-bold ${Math.abs(diff) < 0.01 ? 'text-emerald-600' : 'text-rose-600'}`;
+                }
+            });
+
+            summaryBody.innerHTML = summaryHtml;
+            summaryFoot.innerHTML = `
+                <tr>
+                    <td class="px-5 py-3">ผลรวมทั้งหมด</td>
+                    <td class="px-5 py-3 text-right text-emerald-700">${formatMoney(totalIn)}</td>
+                    <td class="px-5 py-3 text-right text-rose-700">${formatMoney(totalOut)}</td>
+                    <td class="px-5 py-3 text-right text-slate-900">${formatMoney(totalCash)}</td>
+                </tr>
+            `;
+            if (reconcileBody) reconcileBody.innerHTML = reconcileHtml;
+
+            // Advance tracker
+            const trackerBody = document.getElementById('advance-tracker-body');
+            if (trackerBody) {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const autoAlerts = [];
+                trackerBody.innerHTML = (appState.advanceSets || []).map((set, idx) => {
+                    const due = set.dueDate ? new Date(set.dueDate) : null;
+                    let diffDays = '-';
+                    let badgeClass = 'bg-slate-100 text-slate-600';
+                    let alertText = 'ยังไม่ระบุวันที่';
+                    if (due && !isNaN(due.getTime())) {
+                        due.setHours(0, 0, 0, 0);
+                        diffDays = Math.ceil((due - today) / (1000 * 60 * 60 * 24));
+                        if (diffDays <= 0) {
+                            badgeClass = 'bg-rose-600 text-white';
+                            alertText = `เกินกำหนด / วันนี้ (${diffDays} วัน)`;
+                        } else if (diffDays <= 1) {
+                            badgeClass = 'bg-rose-100 text-rose-700';
+                            alertText = `ด่วน! เหลือ ${diffDays} วัน`;
+                        } else if (diffDays <= 3) {
+                            badgeClass = 'bg-amber-100 text-amber-800';
+                            alertText = `ใกล้ครบกำหนด (${diffDays} วัน)`;
+                        } else if (diffDays <= 5) {
+                            badgeClass = 'bg-yellow-100 text-yellow-800';
+                            alertText = `แจ้งเตือน (${diffDays} วัน)`;
+                        } else {
+                            badgeClass = 'bg-emerald-100 text-emerald-700';
+                            alertText = `เหลือ ${diffDays} วัน`;
+                        }
+                        if (set.name && (diffDays <= 5)) {
+                            autoAlerts.push(`ชุดที่ ${set.id}: ${set.name} (ยอด ${formatMoney(set.amount)} บ.) - ${alertText}`);
+                        }
+                    }
+                    return `
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-2 font-bold border border-slate-200">${set.id}</td>
+                            <td class="px-4 py-2 text-left border border-slate-200">
+                                <input type="text" value="${set.name || ''}" onchange="updateAdvanceSet(${idx}, 'name', this.value)" placeholder="ชื่อกิจกรรม..." class="w-full px-2 py-1 border border-transparent hover:border-slate-300 focus:border-cyan-500 rounded text-sm">
+                            </td>
+                            <td class="px-4 py-2 border border-slate-200">
+                                <input type="date" value="${set.dueDate || ''}" onchange="updateAdvanceSet(${idx}, 'dueDate', this.value)" class="px-2 py-1 border border-slate-200 rounded text-xs">
+                            </td>
+                            <td class="px-4 py-2 border border-slate-200">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass}">${alertText}</span>
+                            </td>
+                            <td class="px-4 py-2 text-right border border-slate-200">
+                                <input type="number" step="0.01" value="${set.amount || 0}" onchange="updateAdvanceSet(${idx}, 'amount', parseFloat(this.value) || 0)" class="w-28 text-right px-2 py-1 border border-slate-200 rounded text-sm font-semibold">
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                const dueBanner = document.getElementById('auto-due-banner');
+                const dueBannerList = document.getElementById('auto-due-banner-list');
+                if (dueBanner && dueBannerList) {
+                    if (autoAlerts.length > 0) {
+                        dueBannerList.innerHTML = autoAlerts.map(a => `<li>${a}</li>`).join('');
+                        dueBanner.classList.remove('hidden');
+                    } else {
+                        dueBanner.classList.add('hidden');
+                    }
+                }
+            }
+        }
+
+        function updateAdvanceSet(idx, field, value) {
+            if (!appState.advanceSets[idx]) return;
+            appState.advanceSets[idx][field] = value;
+            saveState();
+        }
+
+        function renderTransactions() {
+            const tbody = document.getElementById('tx-table-body');
+            if (!tbody) return;
+            const filter = document.getElementById('filter-tx-category')?.value || 'ALL';
+            const list = (appState.transactions || []).filter(tx => filter === 'ALL' || tx.category === filter);
+            if (list.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400">ยังไม่มีรายการบันทึก</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = [...list].reverse().map(tx => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-2.5 whitespace-nowrap text-xs text-slate-500">${tx.date}</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap font-medium">${tx.category}</td>
+                    <td class="px-4 py-2.5 text-right font-semibold text-rose-600">${tx.out > 0 ? formatMoney(tx.out) : '-'}</td>
+                    <td class="px-4 py-2.5 text-right font-semibold text-emerald-600">${tx.in > 0 ? formatMoney(tx.in) : '-'}</td>
+                    <td class="px-4 py-2.5">${tx.desc}</td>
+                    <td class="px-4 py-2.5 text-center text-xs text-slate-600">${tx.person || '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderPendingBills() {
+            const map = [
+                { cat: 'เงินสดย่อย', bodyId: 'pending-petty-body', totalId: 'pending-petty-total' },
+                { cat: 'เงินสำรองจ่าย', bodyId: 'pending-advance-body', totalId: 'pending-advance-total' },
+                { cat: 'เงินฉุกเฉิน', bodyId: 'pending-emergency-body', totalId: 'pending-emergency-total' }
+            ];
+            let totalCount = 0;
+
+            map.forEach(({ cat, bodyId, totalId }) => {
+                const tbody = document.getElementById(bodyId);
+                const totalEl = document.getElementById(totalId);
+                if (!tbody || !totalEl) return;
+                const items = (appState.pendingBills || []).filter(b => b.category === cat);
+                totalCount += items.length;
+                const sum = items.reduce((s, b) => s + Number(b.amount || 0), 0);
+                totalEl.innerText = formatMoney(sum);
+
+                if (items.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="4" class="px-3 py-6 text-center text-slate-400">ไม่มีบิลรอเบิก</td></tr>`;
+                } else {
+                    tbody.innerHTML = items.map(b => `
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-2 py-2 text-center">
+                                <input type="checkbox" ${b.selected ? 'checked' : ''} onchange="togglePendingSelect(${b.id}, this.checked)" class="rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                            </td>
+                            <td class="px-2 py-2">${b.desc}</td>
+                            <td class="px-2 py-2 text-right font-semibold whitespace-nowrap">${formatMoney(b.amount)}</td>
+                            <td class="px-2 py-2 text-center">
+                                <button onclick="toggleIprop(${b.id})" class="px-2 py-0.5 rounded-full text-[10px] font-bold transition ${b.iprop === 'Yes' ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                                    ${b.iprop}
+                                </button>
+                            </td>
+                        </tr>
+                    `).join('');
+                }
+            });
+
+            const badge = document.getElementById('badge-pending');
+            if (badge) badge.innerText = totalCount;
+        }
+
+        function togglePendingSelect(id, checked) {
+            const item = appState.pendingBills.find(b => b.id === id);
+            if (item) {
+                item.selected = checked;
+                saveState();
+            }
+        }
+
+        function toggleSelectAll(cat, checked) {
+            appState.pendingBills.forEach(b => {
+                if (b.category === cat) b.selected = checked;
+            });
+            saveState();
+        }
+
+        function toggleIprop(id) {
+            const item = appState.pendingBills.find(b => b.id === id);
+            if (item) {
+                item.iprop = item.iprop === 'Yes' ? 'No' : 'Yes';
+                saveState();
+            }
+        }
+
+        function clearPendingByCategory(cat) {
+            appState.pendingBills = appState.pendingBills.filter(b => b.category !== cat);
+            saveState();
+            showToast(`เคลียร์รายการบิลรอเบิก "${cat}" เรียบร้อยแล้ว`);
+        }
+
+        function renderReimbursed() {
+            const pettyBody = document.getElementById('reimbursed-petty-body');
+            const otherBody = document.getElementById('reimbursed-other-body');
+            const pettyTotalEl = document.getElementById('reimbursed-petty-total');
+            const otherTotalEl = document.getElementById('reimbursed-other-total');
+            if (!pettyBody || !otherBody) return;
+
+            const pettyList = (appState.reimbursedBatches || []).filter(r => r.category === 'เงินสดย่อย');
+            const otherList = (appState.reimbursedBatches || []).filter(r => r.category !== 'เงินสดย่อย');
+
+            pettyTotalEl.innerText = formatMoney(pettyList.reduce((s, r) => s + Number(r.amount || 0), 0));
+            otherTotalEl.innerText = formatMoney(otherList.reduce((s, r) => s + Number(r.amount || 0), 0));
+
+            pettyBody.innerHTML = pettyList.length === 0
+                ? `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">ไม่มีรายการรอรับคืน</td></tr>`
+                : pettyList.map(r => `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-2.5 text-xs text-slate-500">${r.date}</td>
+                        <td class="px-4 py-2.5 font-semibold">${r.batchCode}</td>
+                        <td class="px-4 py-2.5 text-right font-bold text-amber-600">${formatMoney(r.amount)}</td>
+                        <td class="px-4 py-2.5 text-center">
+                            <button onclick="receiveReimbursement(${r.id})" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition">ได้รับเงินคืน</button>
+                        </td>
+                    </tr>
+                `).join('');
+
+            otherBody.innerHTML = otherList.length === 0
+                ? `<tr><td colspan="4" class="px-4 py-6 text-center text-slate-400">ไม่มีรายการรอรับคืน</td></tr>`
+                : otherList.map(r => `
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-2.5 text-xs text-slate-500">${r.date}<br><span class="font-semibold text-slate-700">${r.category}</span></td>
+                        <td class="px-4 py-2.5 font-semibold">${r.batchCode}</td>
+                        <td class="px-4 py-2.5 text-right font-bold text-amber-600">${formatMoney(r.amount)}</td>
+                        <td class="px-4 py-2.5 text-center">
+                            <button onclick="receiveReimbursement(${r.id})" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition">ได้รับเงินคืน</button>
+                        </td>
+                    </tr>
+                `).join('');
+
+            const badge = document.getElementById('badge-reimbursed');
+            if (badge) badge.innerText = (appState.reimbursedBatches || []).length;
+        }
+
+        function renderSettings() {
+            const projInput = document.getElementById('setting-project-name');
+            if (projInput) projInput.value = appState.projectName || '';
+
+            const fundsContainer = document.getElementById('settings-funds-container');
+            if (fundsContainer) {
+                fundsContainer.innerHTML = ['เงินสดย่อย', 'เงินสำรองจ่าย', 'เงินฉุกเฉิน'].map(cat => {
+                    const fund = appState.funds[cat];
+                    return `
+                        <div class="flex flex-wrap items-center justify-between gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
+                            <label class="inline-flex items-center space-x-2 cursor-pointer font-semibold text-slate-700">
+                                <input type="checkbox" id="fund-enable-${cat}" ${fund.enabled ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                <span>${cat}</span>
+                            </label>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs text-slate-500">วงเงินตั้งต้น:</span>
+                                <input type="number" step="0.01" id="fund-limit-${cat}" value="${fund.limit}" class="w-32 px-2.5 py-1.5 border border-slate-300 rounded-lg text-right text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const peopleList = document.getElementById('settings-people-list');
+            if (peopleList) {
+                peopleList.innerHTML = (appState.people || []).map((p, idx) => `
+                    <span class="inline-flex items-center space-x-1.5 bg-cyan-50 text-cyan-800 border border-cyan-200 px-3 py-1 rounded-full text-xs font-semibold">
+                        <span>${p}</span>
+                        <button onclick="removePerson(${idx})" class="text-cyan-500 hover:text-rose-600"><i class="fa-solid fa-xmark"></i></button>
+                    </span>
+                `).join('');
+            }
+
+            const extrasList = document.getElementById('settings-extras-list');
+            if (extrasList) {
+                const items = appState.funds['เงินสดย่อย']?.extraItems || [];
+                extrasList.innerHTML = items.length === 0
+                    ? `<p class="text-xs text-slate-400 text-center py-2">ยังไม่มีรายการย่อยเพิ่มเติม</p>`
+                    : items.map(item => `
+                        <div class="flex items-center justify-between p-2.5 bg-rose-50/50 rounded-lg border border-rose-100 text-sm">
+                            <span class="font-medium text-slate-700">${item.name}</span>
+                            <div class="flex items-center space-x-3">
+                                <span class="font-bold text-slate-800">${formatMoney(item.amount)}</span>
+                                <button onclick="openExtraItemModal('เงินสดย่อย', ${item.id})" class="text-slate-500 hover:text-blue-600" title="แก้ไข"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteExtraItem('เงินสดย่อย', ${item.id})" class="text-slate-500 hover:text-rose-600" title="ลบ"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </div>
+                    `).join('');
+            }
+
+            const tg = appState.telegram || {};
+            const tgEnabled = document.getElementById('tg-enabled');
+            const tgToken = document.getElementById('tg-bot-token');
+            const tgChatId = document.getElementById('tg-chat-id');
+            const tgDailyEnabled = document.getElementById('tg-daily-enabled');
+            const tgDailyTime = document.getElementById('tg-daily-time');
+            if (tgEnabled) tgEnabled.checked = !!tg.enabled;
+            if (tgToken) tgToken.value = tg.botToken || '';
+            if (tgChatId) tgChatId.value = tg.chatId || '';
+            if (tgDailyEnabled) tgDailyEnabled.checked = !!tg.dailySummaryEnabled;
+            if (tgDailyTime) tgDailyTime.value = tg.dailySummaryTime || '18:00';
+        }
+
+        function renderExtraItems(cat, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const fund = appState.funds[cat];
+            const items = (fund && Array.isArray(fund.extraItems)) ? fund.extraItems : [];
+            container.innerHTML = items.map(item => `
+                <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+                    <span class="text-slate-600">${item.name}</span>
+                    <span class="font-semibold text-slate-800">${formatMoney(item.amount)}</span>
+                </div>
+            `).join('');
+        }
+
+        function openExtraItemModal(cat, id = null) {
+            const titleEl = document.getElementById('extra-modal-title');
+            const catEl = document.getElementById('extra-item-cat');
+            const idEl = document.getElementById('extra-item-id');
+            const nameEl = document.getElementById('extra-item-name');
+            const amtEl = document.getElementById('extra-item-amount');
+            if (!catEl || !nameEl || !amtEl) return;
+
+            catEl.value = cat;
+            if (id !== null) {
+                const item = (appState.funds[cat].extraItems || []).find(i => i.id === id);
+                if (item) {
+                    if (titleEl) titleEl.innerText = `แก้ไขรายการในวงเงิน (${cat})`;
+                    idEl.value = item.id;
+                    nameEl.value = item.name;
+                    amtEl.value = item.amount;
+                }
+            } else {
+                if (titleEl) titleEl.innerText = `เพิ่มรายการในวงเงิน (${cat})`;
+                idEl.value = '';
+                nameEl.value = '';
+                amtEl.value = '';
+            }
+            openModal('extraItemModal');
+        }
+
+        function saveExtraItem() {
+            const cat = document.getElementById('extra-item-cat').value || 'เงินสดย่อย';
+            const idVal = document.getElementById('extra-item-id').value;
+            const name = document.getElementById('extra-item-name').value.trim();
+            const amount = parseFloat(document.getElementById('extra-item-amount').value) || 0;
+            if (!name) {
+                showToast('กรุณาระบุชื่อรายการ');
+                return;
+            }
+            if (!Array.isArray(appState.funds[cat].extraItems)) {
+                appState.funds[cat].extraItems = [];
+            }
+            if (idVal) {
+                const item = appState.funds[cat].extraItems.find(i => String(i.id) === String(idVal));
+                if (item) {
+                    item.name = name;
+                    item.amount = amount;
+                }
+            } else {
+                appState.funds[cat].extraItems.push({ id: Date.now(), name, amount });
+            }
+            closeModal('extraItemModal');
+            saveState();
+            showToast(`บันทึกรายการ "${name}" เรียบร้อยแล้ว`);
+        }
+
+        function deleteExtraItem(cat, id) {
+            if (!Array.isArray(appState.funds[cat].extraItems)) return;
+            appState.funds[cat].extraItems = appState.funds[cat].extraItems.filter(i => i.id !== id);
+            saveState();
+            showToast('ลบรายการย่อยเรียบร้อยแล้ว');
+        }
+
+        function renderRecordFormOptions() {
+            const radioContainer = document.getElementById('record-category-radios');
+            if (radioContainer) {
+                const enabledCats = ['เงินสดย่อย', 'เงินสำรองจ่าย', 'เงินฉุกเฉิน'].filter(c => appState.funds[c] && appState.funds[c].enabled);
+                if (enabledCats.length === 0) {
+                    radioContainer.innerHTML = `<p class="text-xs text-rose-600">กรุณาเปิดใช้งานวงเงินอย่างน้อย 1 ประเภทในเมนูตั้งค่า</p>`;
+                } else {
+                    radioContainer.innerHTML = enabledCats.map((cat, idx) => `
+                        <label class="flex items-center space-x-2 p-2.5 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="category" value="${cat}" ${idx === 0 ? 'checked' : ''} class="text-emerald-600 focus:ring-emerald-500">
+                            <span class="text-sm font-medium text-slate-700">${cat}</span>
+                        </label>
+                    `).join('');
+                }
+            }
+
+            const personSelect = document.getElementById('input-person');
+            if (personSelect) {
+                const people = appState.people || [];
+                personSelect.innerHTML = `<option value="">-- เลือกผู้เบิก --</option>` +
+                    people.map(p => `<option value="${p}">${p}</option>`).join('');
+            }
+        }
+
+        function openReimburseModal(cat) {
+            const selected = appState.pendingBills.filter(b => b.category === cat && b.selected);
+            if (selected.length === 0) {
+                showToast(`กรุณาติ๊กเลือกรายการบิล "${cat}" อย่างน้อย 1 รายการ`);
+                return;
+            }
+            activeReimburseCategory = cat;
+            const total = selected.reduce((s, b) => s + Number(b.amount || 0), 0);
+            document.getElementById('modal-reimburse-cat').innerText = cat;
+            document.getElementById('modal-reimburse-count').innerText = `${selected.length} รายการ`;
+            document.getElementById('modal-reimburse-total').innerText = `${formatMoney(total)} บาท`;
+            document.getElementById('modal-batch-code').value = '';
+            openModal('reimburseModal');
+        }
+
+        function confirmReimburse() {
+            const code = document.getElementById('modal-batch-code').value.trim();
+            if (!code) {
+                showToast('กรุณาระบุเลขชุดที่เบิก');
+                return;
+            }
+            const selected = appState.pendingBills.filter(b => b.category === activeReimburseCategory && b.selected);
+            const total = selected.reduce((s, b) => s + Number(b.amount || 0), 0);
+
+            const now = new Date();
+            const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
+
+            appState.reimbursedBatches.push({
+                id: Date.now(),
+                date: dateStr,
+                category: activeReimburseCategory,
+                batchCode: code,
+                amount: total
+            });
+
+            // Remove from pending
+            appState.pendingBills = appState.pendingBills.filter(b => !(b.category === activeReimburseCategory && b.selected));
+
+            closeModal('reimburseModal');
+            saveState();
+            switchTab('reimbursed');
+            showToast(`ส่งเบิกชุด ${code} ยอด ${formatMoney(total)} บาท เรียบร้อยแล้ว`);
+        }
+
+        function receiveReimbursement(id) {
+            const idx = appState.reimbursedBatches.findIndex(r => r.id === id);
+            if (idx === -1) return;
+            const batch = appState.reimbursedBatches[idx];
+
+            const now = new Date();
+            const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}, ${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+            // บันทึกเป็นเงินเข้า
+            appState.transactions.push({
+                id: Date.now(),
+                date: dateStr,
+                category: batch.category,
+                out: 0,
+                in: batch.amount,
+                desc: `รับเงินคืนชุด ${batch.batchCode}`,
+                person: ""
+            });
+            appState.funds[batch.category].initialIn += batch.amount;
+
+            // ลบออกจากรายการรอรับคืน
+            appState.reimbursedBatches.splice(idx, 1);
+
+            saveState();
+            showToast(`บันทึกการรับเงินคืนชุด ${batch.batchCode} เข้าวงเงิน ${batch.category} แล้ว`);
+        }
+
+        function saveGsheetUrl() {
+            appState.gsheetUrl = document.getElementById('gsheet-url-input').value.trim();
+            saveState();
+            closeModal('settingsModal');
+            showToast('บันทึกการตั้งค่า Google Sheet เรียบร้อยแล้ว');
+            if (appState.gsheetUrl) loadFromGoogleSheet();
+        }
+
+        const GAS_VERSION = 'v2.1';
+        const GAS_SCRIPT_TEMPLATE = `/**
+ * Google Apps Script สำหรับเชื่อมต่อระบบบันทึกรับ-จ่าย (${GAS_VERSION})
+ */
+const SHEET_STATE = 'AppState';
+const SHEET_RESPONSES = 'Form_Responses1';
+
+function doGet(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = ss.getSheetByName(SHEET_STATE);
+    if (!sheet) {
+      return ContentService.createTextOutput(JSON.stringify({ ok: false, version: '${GAS_VERSION}', message: 'ยังไม่มีข้อมูลใน AppState' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    const raw = sheet.getRange('A1').getValue();
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, version: '${GAS_VERSION}', state: raw ? JSON.parse(raw) : null }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  try {
+    const payload = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let stateSheet = ss.getSheetByName(SHEET_STATE);
+    if (!stateSheet) stateSheet = ss.insertSheet(SHEET_STATE);
+    stateSheet.getRange('A1').setValue(JSON.stringify(payload.state));
+    stateSheet.getRange('B1').setValue('อัปเดตล่าสุด: ' + new Date().toLocaleString('th-TH'));
+
+    if (payload.newTransaction) {
+      let txSheet = ss.getSheetByName(SHEET_RESPONSES);
+      if (!txSheet) {
+        txSheet = ss.insertSheet(SHEET_RESPONSES);
+        txSheet.appendRow(['วันที่-เวลา', 'รายการ', 'จำนวนเงินเบิก-เงินออก', 'จำนวนเงินคืน-เงินเข้า', 'รายการที่เบิก', 'ผู้เบิก']);
+      }
+      const tx = payload.newTransaction;
+      txSheet.appendRow([tx.date, tx.category, tx.out || '', tx.in || '', tx.desc, tx.person || '']);
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, version: '${GAS_VERSION}' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function sendDailyTelegramReport() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const stateSheet = ss.getSheetByName(SHEET_STATE);
+  if (!stateSheet) return;
+  const raw = stateSheet.getRange('A1').getValue();
+  if (!raw) return;
+  const appState = JSON.parse(raw);
+  const tg = appState.telegram;
+  if (!tg || !tg.enabled || !tg.botToken || !tg.chatId) return;
+
+  const todayStr = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'dd/MM/yyyy');
+  const projTitle = appState.projectName ? ' - ' + appState.projectName : '';
+  const formatNum = (n) => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  let lines = ['<b>📊 สรุปวงเงินคงเหลือประจำวัน (' + todayStr + ')' + projTitle + '</b>'];
+  ['เงินสดย่อย', 'เงินสำรองจ่าย', 'เงินฉุกเฉิน'].forEach(cat => {
+    const fund = appState.funds[cat];
+    if (!fund || !fund.enabled) return;
+    const cash = Number(fund.initialIn || 0) - Number(fund.initialOut || 0);
+    const pending = (appState.pendingBills || []).filter(b => b.category === cat).reduce((s, b) => s + Number(b.amount || 0), 0);
+    const reimbursed = (appState.reimbursedBatches || []).filter(r => r.category === cat).reduce((s, r) => s + Number(r.amount || 0), 0);
+    const extras = (fund.extraItems || []).reduce((s, i) => s + Number(i.amount || 0), 0);
+    const total = cash + pending + reimbursed + extras;
+    const diff = total - Number(fund.limit || 0);
+    lines.push('• <b>' + cat + '</b>\\n  คงเหลือในบัญชี: ' + formatNum(cash) + ' บ.\\n  บิลรอเบิก: ' + formatNum(pending) + ' บ.\\n  รอรับคืน: ' + formatNum(reimbursed) + ' บ.\\n  รวม: ' + formatNum(total) + ' บ. (ส่วนต่าง: ' + formatNum(diff) + ' บ.)');
+  });
+
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  let alerts = [];
+  (appState.advanceSets || []).forEach(set => {
+    if (!set.name || !set.dueDate) return;
+    const due = new Date(set.dueDate); due.setHours(0, 0, 0, 0);
+    const diffDays = Math.ceil((due - today) / (1000 * 60 * 60 * 24));
+    if (diffDays <= 0 || diffDays === 1 || diffDays === 3 || diffDays === 5) {
+      alerts.push('• ชุดที่ ' + set.id + ': ' + set.name + ' (ยอด ' + formatNum(set.amount) + ' บ.)\\n  กำหนดคืน: ' + set.dueDate + ' (เหลือ ' + diffDays + ' วัน)');
+    }
+  });
+  if (alerts.length > 0) {
+    lines.push('\\n<b>⏰ แจ้งเตือนกำหนดเคลียร์คืนเงินสำรองจ่าย</b>\\n' + alerts.join('\\n'));
+  }
+
+  UrlFetchApp.fetch('https://api.telegram.org/bot' + tg.botToken + '/sendMessage', {
+    method: 'post',
+    contentType: 'application/json',
+    payload: JSON.stringify({ chat_id: tg.chatId, text: lines.join('\\n\\n'), parse_mode: 'HTML' }),
+    muteHttpExceptions: true
+  });
+}`;
+
+        function copyGasCode() {
+            const textarea = document.getElementById('gas-code-display');
+            if (!textarea) return;
+            textarea.select();
+            navigator.clipboard.writeText(textarea.value).then(() => {
+                showToast(`คัดลอกโค้ด Google Apps Script (${GAS_VERSION}) เรียบร้อยแล้ว`);
+            }).catch(() => {
+                document.execCommand('copy');
+                showToast(`คัดลอกโค้ด Google Apps Script (${GAS_VERSION}) เรียบร้อยแล้ว`);
+            });
+        }
+
+        function saveFundSettings() {
+            ['เงินสดย่อย', 'เงินสำรองจ่าย', 'เงินฉุกเฉิน'].forEach(cat => {
+                appState.funds[cat].enabled = document.getElementById(`fund-enable-${cat}`).checked;
+                appState.funds[cat].limit = parseFloat(document.getElementById(`fund-limit-${cat}`).value) || 0;
+            });
+            saveState();
+            showToast('บันทึกการตั้งค่าวงเงินเรียบร้อยแล้ว');
+        }
+
+        function addPerson() {
+            const input = document.getElementById('new-person-name');
+            const name = input.value.trim();
+            if (!name) return;
+            if (!Array.isArray(appState.people)) appState.people = [];
+            if (!appState.people.includes(name)) {
+                appState.people.push(name);
+                input.value = '';
+                saveState();
+                showToast(`เพิ่มชื่อผู้เบิก "${name}" เรียบร้อยแล้ว`);
+            }
+        }
+
+        function removePerson(idx) {
+            if (!Array.isArray(appState.people)) return;
+            appState.people.splice(idx, 1);
+            saveState();
+            showToast('ลบรายชื่อผู้เบิกเรียบร้อยแล้ว');
+        }
+
+        function saveTelegramSettings() {
+            appState.telegram = {
+                ...appState.telegram,
+                enabled: document.getElementById('tg-enabled').checked,
+                botToken: document.getElementById('tg-bot-token').value.trim(),
+                chatId: document.getElementById('tg-chat-id').value.trim(),
+                dailySummaryEnabled: document.getElementById('tg-daily-enabled').checked,
+                dailySummaryTime: document.getElementById('tg-daily-time').value || '18:00'
+            };
+            saveState();
+            showToast('บันทึกการตั้งค่า Telegram เรียบร้อยแล้ว');
+        }
+
+        async function findTelegramChatId() {
+            const token = document.getElementById('tg-bot-token').value.trim();
+            if (!token) {
+                showToast('กรุณาใส่ Telegram Bot Token ก่อนกดค้นหา');
+                return;
+            }
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${token}/getUpdates`);
+                const data = await res.json();
+                if (!data.ok) {
+                    showToast('Bot Token ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง');
+                    return;
+                }
+                const results = data.result || [];
+                if (results.length === 0) {
+                    showToast('ไม่พบข้อความล่าสุด กรุณาส่งข้อความหาบอทหรือในกลุ่มก่อนแล้วลองใหม่');
+                    return;
+                }
+                // ดึงแชทล่าสุดที่มีข้อความ
+                const lastUpdate = [...results].reverse().find(u => u.message || u.channel_post || u.my_chat_member);
+                const chatObj = lastUpdate?.message?.chat || lastUpdate?.channel_post?.chat || lastUpdate?.my_chat_member?.chat;
+                if (chatObj && chatObj.id) {
+                    document.getElementById('tg-chat-id').value = chatObj.id;
+                    const chatName = chatObj.title || chatObj.first_name || chatObj.username || 'แชทส่วนตัว';
+                    showToast(`พบ Chat ID: ${chatObj.id} (${chatName}) กรุณากดบันทึกตั้งค่า Telegram`);
+                } else {
+                    showToast('ไม่พบข้อมูล Chat ID จากข้อความล่าสุด');
+                }
+            } catch (err) {
+                console.error('Find Chat ID error:', err);
+                showToast('เกิดข้อผิดพลาดในการเชื่อมต่อ Telegram API');
+            }
+        }
+
+        async function sendTelegramMessage(text, force = false) {
+            const tg = appState.telegram;
+            if (!tg || (!tg.enabled && !force) || !tg.botToken || !tg.chatId) return;
+            try {
+                const url = `https://api.telegram.org/bot${tg.botToken}/sendMessage`;
+                await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: tg.chatId,
+                        text: text,
+                        parse_mode: 'HTML'
+                    })
+                });
+                if (force) showToast('ส่งข้อความเข้า Telegram สำเร็จ');
+            } catch (err) {
+                console.error('Telegram send error:', err);
+                if (force) showToast('ไม่สามารถส่ง Telegram ได้ กรุณาตรวจสอบ Token และ Chat ID');
+            }
+        }
+
+        function sendDailySummaryTelegram(force = false) {
+            const today = new Date().toLocaleDateString('th-TH');
+            const projTitle = appState.projectName ? ` - ${appState.projectName}` : '';
+            let lines = [`<b>📊 สรุปวงเงินคงเหลือประจำวัน (${today})${projTitle}</b>\n`];
+            ['เงินสดย่อย', 'เงินสำรองจ่าย', 'เงินฉุกเฉิน'].forEach(cat => {
+                const fund = appState.funds[cat];
+                if (!fund.enabled) return;
+                const cash = fund.initialIn - fund.initialOut;
+                const pending = appState.pendingBills.filter(b => b.category === cat).reduce((s, b) => s + Number(b.amount || 0), 0);
+                const reimbursed = appState.reimbursedBatches.filter(r => r.category === cat).reduce((s, r) => s + Number(r.amount || 0), 0);
+                const extras = getExtraItemsTotal(cat);
+                const total = cash + pending + reimbursed + extras;
+                const diff = total - Number(fund.limit || 0);
+                lines.push(`• <b>${cat}</b>\n  คงเหลือในบัญชี: ${formatMoney(cash)} บ.\n  บิลรอเบิก: ${formatMoney(pending)} บ.\n  รอรับคืน: ${formatMoney(reimbursed)} บ.\n  รวม: ${formatMoney(total)} บ. (ส่วนต่าง: ${formatMoney(diff)} บ.)`);
+            });
+            sendTelegramMessage(lines.join('\n\n'), force);
+        }
+
+        function sendAdvanceDueTelegram(force = true) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            let alerts = [];
+            (appState.advanceSets || []).forEach(set => {
+                if (!set.name || !set.dueDate) return;
+                const due = new Date(set.dueDate);
+                due.setHours(0, 0, 0, 0);
+                const diffDays = Math.ceil((due - today) / (1000 * 60 * 60 * 24));
+                if (force || diffDays <= 0 || diffDays === 1 || diffDays === 3 || diffDays === 5) {
+                    alerts.push(`• ชุดที่ ${set.id}: ${set.name} (ยอด ${formatMoney(set.amount)} บ.)\n  กำหนดคืน: ${set.dueDate} (เหลือ ${diffDays} วัน)`);
+                }
+            });
+            if (alerts.length === 0) {
+                if (force) showToast('ไม่มีรายการสำรองจ่ายที่ต้องแจ้งเตือน');
+                return;
+            }
+            sendTelegramMessage(`<b>⏰ แจ้งเตือนกำหนดเคลียร์คืนเงินสำรองจ่าย</b>\n\n` + alerts.join('\n\n'), force);
+        }
+
+        // Auto check daily Telegram summary & advance due alerts every 30 seconds
+        setInterval(() => {
+            const tg = appState.telegram;
+            if (!tg || !tg.enabled) return;
+            const now = new Date();
+            const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const dateKey = now.toISOString().split('T')[0];
+
+            if (tg.dailySummaryEnabled && hhmm === tg.dailySummaryTime && tg.lastSummaryDate !== dateKey) {
+                tg.lastSummaryDate = dateKey;
+                saveState();
+                sendDailySummaryTelegram(false);
+            }
+
+            if (hhmm === (tg.dailySummaryTime || '18:00') && tg.lastAdvanceAlertDate !== dateKey) {
+                tg.lastAdvanceAlertDate = dateKey;
+                saveState();
+                sendAdvanceDueTelegram(false);
+            }
+        }, 30000);
+
+        function resetDemoData() {
+            appState = JSON.parse(JSON.stringify(INITIAL_STATE));
+            saveState();
+            closeModal('settingsModal');
+            showToast('รีเซ็ตกลับเป็นข้อมูลตัวอย่างเริ่มต้นแล้ว');
+        }
+
+        function cloneProgram() {
+            // คัดลอกโครงสร้าง HTML ปัจจุบันทั้งหมด
+            const cloneDoc = document.documentElement.cloneNode(true);
+            // ทำเครื่องหมายว่าเป็นไฟล์สำเนา
+            cloneDoc.setAttribute('data-is-clone', 'true');
+            // ลบเมนู "ทำสำเนาโปรแกรม" ออกจากไฟล์ที่ถูกสำเนา (ทั้งในหน้าตั้งค่าและปุ่มอื่นๆ ถ้ามี)
+            const cloneCard = cloneDoc.querySelector('#setting-clone-card');
+            if (cloneCard) cloneCard.remove();
+            const cloneBtn = cloneDoc.querySelector('#btn-clone-app');
+            if (cloneBtn) cloneBtn.remove();
+
+            // สร้างไฟล์ HTML และดาวน์โหลดลงเครื่องอัตโนมัติ
+            const htmlContent = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'petty-cash-app-copy.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('ดาวน์โหลดสำเนาโปรแกรมเรียบร้อยแล้ว (ไฟล์สำเนาจะไม่มีปุ่มทำสำเนา)');
+        }
+
+        // Initialize on load
+        let deferredPrompt = null;
+
+        // สร้าง Web App Manifest แบบ Dynamic สำหรับติดตั้งเป็นแอป (PWA)
+        (function setupPWA() {
+            const manifest = {
+                name: "ระบบบันทึกรับ-จ่าย และจัดการวงเงิน",
+                short_name: "รับ-จ่าย",
+                start_url: location.href,
+                display: "standalone",
+                background_color: "#0f172a",
+                theme_color: "#0f172a",
+                icons: [{
+                    src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%2310b981'/><text y='125' font-size='110' x='26'>💰</text></svg>",
+                    sizes: "192x192",
+                    type: "image/svg+xml"
+                }, {
+                    src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='%2310b981'/><text y='340' font-size='290' x='75'>💰</text></svg>",
+                    sizes: "512x512",
+                    type: "image/svg+xml"
+                }]
+            };
+            // ใช้ Data URI เพื่อให้ GitHub Pages / Chrome / Edge อ่าน Manifest ได้เสถียรกว่า Blob URL
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+            document.head.appendChild(link);
+
+            // ลงทะเบียน Service Worker แบบ Minimal เพื่อให้เบราว์เซอร์ยอมรับเงื่อนไขการติดตั้ง PWA
+            if ('serviceWorker' in navigator && location.protocol === 'https:') {
+                const swCode = `
+                    self.addEventListener('install', (e) => self.skipWaiting());
+                    self.addEventListener('activate', (e) => self.clients.claim());
+                    self.addEventListener('fetch', (e) => {
+                        e.respondWith(fetch(e.request).catch(() => new Response('Offline')));
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch((err) => {
+                    console.log('SW registration note:', err);
+                });
+            }
+        })();
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            const installBtn = document.getElementById('btn-install-app');
+            if (installBtn) {
+                installBtn.classList.remove('hidden');
+                installBtn.classList.add('flex');
+            }
+        });
+
+        async function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('กำลังติดตั้งแอปลงในเครื่องของคุณ...');
+                }
+                deferredPrompt = null;
+                const installBtn = document.getElementById('btn-install-app');
+                if (installBtn) installBtn.classList.add('hidden');
+            } else {
+                const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+                if (isMobile) {
+                    showToast('สำหรับมือถือ: กดปุ่มแชร์ (Share) หรือเมนู 3 จุด แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"');
+                } else {
+                    showToast('สำหรับคอมพิวเตอร์: กดจุด 3 จุด (มุมขวาบน) → บันทึกและแชร์ → สร้างทางลัด (ติ๊ก "เปิดเป็นหน้าต่าง") หรือใช้เมนู "แอป → ติดตั้งเป็นแอป" ใน Edge');
+                }
+            }
+        }
+
+        window.onload = function() {
+            // ซ่อนและลบเมนูทำสำเนาหากเปิดจากไฟล์สำเนา
+            if (document.documentElement.getAttribute('data-is-clone') === 'true') {
+                const cloneCard = document.getElementById('setting-clone-card');
+                if (cloneCard) cloneCard.remove();
+                const cloneBtn = document.getElementById('btn-clone-app');
+                if (cloneBtn) cloneBtn.remove();
+            }
+            const recordForm = document.getElementById('record-form');
+            if (recordForm) {
+                recordForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const catEl = document.querySelector('input[name="category"]:checked');
+                    if (!catEl) {
+                        showToast('กรุณาเลือกประเภทวงเงิน');
+                        return;
+                    }
+                    const category = catEl.value;
+                    const outAmt = parseFloat(document.getElementById('input-out').value) || 0;
+                    const inAmt = parseFloat(document.getElementById('input-in').value) || 0;
+                    const desc = document.getElementById('input-desc').value.trim();
+                    const person = document.getElementById('input-person').value;
+
+                    if (outAmt === 0 && inAmt === 0) {
+                        showToast('กรุณาระบุจำนวนเงินเบิก-ออก หรือ คืน-เข้า');
+                        return;
+                    }
+
+                    const now = new Date();
+                    const dateStr = `${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}, ${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+                    const newTx = {
+                        id: Date.now(),
+                        date: dateStr,
+                        category,
+                        out: outAmt,
+                        in: inAmt,
+                        desc,
+                        person
+                    };
+                    appState.transactions.push(newTx);
+
+                    appState.funds[category].initialOut += outAmt;
+                    appState.funds[category].initialIn += inAmt;
+
+                    if (outAmt > 0) {
+                        appState.pendingBills.push({
+                            id: Date.now() + 1,
+                            category,
+                            desc,
+                            amount: outAmt,
+                            iprop: 'No',
+                            selected: false
+                        });
+                    }
+
+                    recordForm.reset();
+                    saveState(newTx);
+                    showToast('บันทึกข้อมูลเรียบร้อยแล้ว');
+                    sendTelegramMessage(`<b>📝 บันทึกรายการใหม่ (${category})</b>\nรายการ: ${desc}\nเบิก-ออก: ${formatMoney(outAmt)}\nคืน-เข้า: ${formatMoney(inAmt)}\nผู้เบิก: ${person || '-'}`);
+                });
+            }
+            renderAll();
+            if (appState.gsheetUrl) loadFromGoogleSheet();
+        };
+    </script>
+
+</body></html>
